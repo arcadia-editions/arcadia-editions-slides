@@ -258,6 +258,26 @@ title: 'Arcadia Editions'
 <Shot src="/arcadia-editions-logo.png" todo="Arcadia Editions logo (centered)"" />
 
 ---
+layout: about-me
+title: ''
+---
+
+<img class="iv-about-photo" src="/ivangsa-springio-2025.webp" alt="Ivan Garcia Sainz-Aja speaking at Spring I/O 2025" style="width:300px;aspect-ratio:3/4;border-radius:8px;object-position:center" />
+
+<div class="iv-about-copy">
+  <h1 class="iv-about-name">Ivan Garcia Sainz-Aja</h1>
+  <p class="iv-about-handle">ivangsa@gmail.com · ivangsa.com</p>
+  <ul class="iv-about-list">
+    <li><strong>Tech Lead</strong> &amp; <strong>Architect</strong>, 20+ years</li>
+    <li><strong>Spring Boot</strong> ecosystem expert</li>
+    <li>AsyncAPI <strong>TSC Member</strong> and <strong>Ambassador</strong></li>
+    <li>Maintainer of <strong>ZenWave360</strong></li>
+  </ul>
+</div>
+
+<!-- Why me: ZDL in production since 2023, ZFL this year. Arcadia Editions: why I built it. -->
+
+---
 layout: default
 title: 'Arcadia Editions @ GitHub'
 ---
@@ -268,41 +288,6 @@ title: 'Arcadia Editions @ GitHub'
 <Shot src="/arcadia-editions-github-screenshot.png" todo="Screenshot: Arcadia Editions GitHub org main page" h="405px" />
 </div>
 
-
----
-layout: default
-title: 'What I was building this year'
----
-
-<div class="triad">
-  <div class="tri">
-    <div class="tri-img sketch"><div class="es-crop"><img src="/Layered-EventStorming-Blueprint-Stack.png" /></div></div>
-    <h3>ZFL</h3>
-    <p>Event Storming as Code</p>
-  </div>
-  <div class="tri">
-    <img src="/arcadia-editions-logo.png" class="tri-img contain" />
-    <h3>API & Event Governance</h3>
-  </div>
-  <div class="tri">
-    <div class="tri-img icon"><carbon-flow-modeler /></div>
-    <h3>Architecture World Model</h3>
-    <p>VS Code, IntelliJ, browser</p>
-  </div>
-</div>
-
-<style>
-.triad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; margin-top: 30px; text-align: center; }
-.tri-img { width: 100%; height: 170px; object-fit: cover; border-radius: 8px; }
-.tri-img.contain { object-fit: contain; }
-.tri-img.sketch { display: flex; align-items: center; }
-.es-crop { position: relative; overflow: hidden; width: 100%; aspect-ratio: 1380 / 430; transform: rotate(-15deg) scale(1.15); }
-.es-crop img { position: absolute; width: 121.1%; max-width: none; left: -13.04%; top: -4.65%; }
-.tri-img.sketch { overflow: visible; }
-.tri-img.icon { display: flex; align-items: center; justify-content: center; font-size: 130px; color: #00abc5; background: #f2f5f8; }
-.tri h3 { margin: 18px 0 4px !important; font-size: 26px !important; color: #31394d; }
-.tri p { margin: 0 !important; font-size: 20px; color: #6b7785; }
-</style>
 
 ---
 layout: default
@@ -333,17 +318,8 @@ layout: default
 title: 'ZFL: Building Blocks'
 ---
 
-````md magic-move {lines: true}
 ```zfl
-// 1. a business policy looks like
-//      when <event> do <command>
-when OrderCreated do authorizePayment {
-
-}
-```
-
-```zfl
-// 2. what a command produces: emits
+// policy: when <event> do <command>, and the events it emits
 when OrderCreated do authorizePayment {
     emits PaymentAuthorized
     emits PaymentDeclined
@@ -351,8 +327,13 @@ when OrderCreated do authorizePayment {
 }
 ```
 
+---
+layout: default
+title: 'ZFL: Building Blocks'
+---
+
 ```zfl
-// 2b. sync calls: call + response
+// sync calls: call + response
 when StartOrderCheckout do startOrderCheckout {
     call reserveStock
     on StockReservedResult emits OrderCreated
@@ -365,20 +346,13 @@ do reserveStock {
 }
 ```
 
-```zfl
-// 3. outcomes: name each branch
-when OrderCreated do authorizePayment {
-    @outcome(authorized)
-    emits PaymentAuthorized
-    @outcome(declined)
-    emits PaymentDeclined
-    @failure @outcome(failed)
-    emits PaymentFailed
-}
-```
+---
+layout: default
+title: 'ZFL: Building Blocks'
+---
 
 ```zfl
-// 4. systems: who owns the command
+// outcomes name each branch; service says who owns the command
 when OrderCreated do authorizePayment {
     service PaymentsProcessing.PaymentsProcessingService
     @outcome(authorized)
@@ -389,20 +363,6 @@ when OrderCreated do authorizePayment {
     emits PaymentFailed
 }
 ```
-
-```zfl {3}
-// 4. systems: who owns the command
-when OrderCreated do authorizePayment {
-    service PaymentsProcessing.PaymentsProcessingService
-    @outcome(authorized)
-    emits PaymentAuthorized
-    @outcome(declined)
-    emits PaymentDeclined
-    @failure @outcome(failed)
-    emits PaymentFailed
-}
-```
-````
 
 ---
 layout: default
@@ -484,12 +444,12 @@ title: 'One business flow: many bounded contexts'
 ```mermaid {scale: 0.70}
 %%{init: {"layout": "dagre", "flowchart": {"rankSpacing": 200, "wrappingWidth": 600}}}%%
 flowchart LR
-  ZFL("<span style='display:inline-flex;align-items:center;white-space:nowrap'><img src='/icons/flow.svg' style='display:inline-block;width:24px;height:24px;max-width:24px;flex:none;vertical-align:middle;margin-right:10px'/>place-order-flow.zfl</span>"):::flow
-  ZFL --> A("<span style='display:inline-flex;align-items:center;white-space:nowrap'><img src='/icons/context.svg' style='display:inline-block;width:22px;height:22px;max-width:22px;flex:none;vertical-align:middle;margin-right:10px'/>orders-checkout.zdl</span>"):::ctx
-  ZFL --> B("<span style='display:inline-flex;align-items:center;white-space:nowrap'><img src='/icons/context.svg' style='display:inline-block;width:22px;height:22px;max-width:22px;flex:none;vertical-align:middle;margin-right:10px'/>catalog-inventory.zdl</span>"):::ctx
-  ZFL --> C("<span style='display:inline-flex;align-items:center;white-space:nowrap'><img src='/icons/context.svg' style='display:inline-block;width:22px;height:22px;max-width:22px;flex:none;vertical-align:middle;margin-right:10px'/>payments-processing.zdl</span>"):::ctx
-  ZFL --> D("<span style='display:inline-flex;align-items:center;white-space:nowrap'><img src='/icons/context.svg' style='display:inline-block;width:22px;height:22px;max-width:22px;flex:none;vertical-align:middle;margin-right:10px'/>fulfillment-shipping.zdl</span>"):::ctx
-  ZFL --> E("<span style='display:inline-flex;align-items:center;white-space:nowrap'><img src='/icons/context.svg' style='display:inline-block;width:22px;height:22px;max-width:22px;flex:none;vertical-align:middle;margin-right:10px'/>notifications-consumer.zdl</span>"):::ctx
+  ZFL("<span style='display:inline-flex;align-items:center;white-space:nowrap'><img src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzEzOTRkIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PGNpcmNsZSBjeD0iNSIgY3k9IjYiIHI9IjIuNSIvPjxjaXJjbGUgY3g9IjUiIGN5PSIxOCIgcj0iMi41Ii8+PGNpcmNsZSBjeD0iMTkiIGN5PSIxMiIgcj0iMi41Ii8+PHBhdGggZD0iTTcuNSA2aDRhMyAzIDAgMCAxIDMgM3YwTTcuNSAxOGg0YTMgMyAwIDAgMCAzLTN2ME0xNC41IDEySDE2LjUiLz48L3N2Zz4K' style='display:inline-block;width:24px;height:24px;max-width:24px;flex:none;vertical-align:middle;margin-right:10px'/>place-order-flow.zfl</span>"):::flow
+  ZFL --> A("<span style='display:inline-flex;align-items:center;white-space:nowrap'><img src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTEyIDIgMyA3djEwbDkgNSA5LTVWN3oiLz48cGF0aCBkPSJNMyA3bDkgNSA5LTVNMTIgMTJ2MTAiLz48L3N2Zz4K' style='display:inline-block;width:22px;height:22px;max-width:22px;flex:none;vertical-align:middle;margin-right:10px'/>orders-checkout.zdl</span>"):::ctx
+  ZFL --> B("<span style='display:inline-flex;align-items:center;white-space:nowrap'><img src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTEyIDIgMyA3djEwbDkgNSA5LTVWN3oiLz48cGF0aCBkPSJNMyA3bDkgNSA5LTVNMTIgMTJ2MTAiLz48L3N2Zz4K' style='display:inline-block;width:22px;height:22px;max-width:22px;flex:none;vertical-align:middle;margin-right:10px'/>catalog-inventory.zdl</span>"):::ctx
+  ZFL --> C("<span style='display:inline-flex;align-items:center;white-space:nowrap'><img src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTEyIDIgMyA3djEwbDkgNSA5LTVWN3oiLz48cGF0aCBkPSJNMyA3bDkgNSA5LTVNMTIgMTJ2MTAiLz48L3N2Zz4K' style='display:inline-block;width:22px;height:22px;max-width:22px;flex:none;vertical-align:middle;margin-right:10px'/>payments-processing.zdl</span>"):::ctx
+  ZFL --> D("<span style='display:inline-flex;align-items:center;white-space:nowrap'><img src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTEyIDIgMyA3djEwbDkgNSA5LTVWN3oiLz48cGF0aCBkPSJNMyA3bDkgNSA5LTVNMTIgMTJ2MTAiLz48L3N2Zz4K' style='display:inline-block;width:22px;height:22px;max-width:22px;flex:none;vertical-align:middle;margin-right:10px'/>fulfillment-shipping.zdl</span>"):::ctx
+  ZFL --> E("<span style='display:inline-flex;align-items:center;white-space:nowrap'><img src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTEyIDIgMyA3djEwbDkgNSA5LTVWN3oiLz48cGF0aCBkPSJNMyA3bDkgNSA5LTVNMTIgMTJ2MTAiLz48L3N2Zz4K' style='display:inline-block;width:22px;height:22px;max-width:22px;flex:none;vertical-align:middle;margin-right:10px'/>notifications-consumer.zdl</span>"):::ctx
   classDef flow fill:#f7a81b,stroke:#d98f0a,color:#31394d,rx:14,ry:14,font-size:20px
   classDef ctx fill:#00abc5,stroke:#008ba1,color:#fff,rx:14,ry:14,font-size:18px
   linkStyle default stroke:#31394d,stroke-width:2px
@@ -534,83 +494,6 @@ title: 'Built to last'
 </style>
 
 <!-- Agentic coding makes code cheap. Rewrite the app in a year. Data, APIs, events must last. -->
-
----
-layout: default
-title: 'ZDL captures what lasts'
-class: code-sm
----
-
-````md magic-move {lines: true}
-```zfl
-// Data: aggregate + state machine
-@aggregate
-@lifecycle(field: status, initial: CREATED)
-entity Order {
-    orderId String required unique
-    status OrderStatus required
-    totalAmount BigDecimal required
-}
-relationship OneToMany {
-    Order{items} to OrderItem{order required}
-}
-
-enum OrderStatus { CREATED(1), CONFIRMED(2), CANCELLED(3) }
-```
-
-```zfl
-// APIs: commands, REST endpoints, state transitions
-@rest("/orders")
-service OrdersCheckoutService for (Order) {
-
-    @post("/start-checkout")
-    @transition(to: CREATED)
-    startOrderCheckout(StartOrderCheckoutInput) Order
-        withEvents [OrderCreated | StockUnavailable]
-
-    @get("/{id}")
-    getOrder(id) Order?
-}
-```
-
-```zfl
-// Events: what we publish (AsyncAPI)
-@asyncapi({ channel: "order-created-event-v1" })
-event OrderCreated {
-    orderId String
-    customerId String
-    paymentMethodId String
-    amount BigDecimal
-    currency String
-}
-```
-
-```zfl
-// Events: what we consume (AsyncAPI)
-@rest("/orders")
-service OrdersCheckoutService for (Order) {
-
-    @asyncapi(api: PaymentsProcessingApi,
-              channel: "payment-authorized-event-v1")
-    @transition(from: CREATED, to: CONFIRMED)
-    confirmOrder(ConfirmOrderInput) Order  withEvents OrderConfirmed
-}
-```
-
-```zfl {5-6}
-// Events: what we consume (AsyncAPI)
-@rest("/orders")
-service OrdersCheckoutService for (Order) {
-
-    @asyncapi(api: PaymentsProcessingApi,
-              channel: "payment-authorized-event-v1")
-    @transition(from: CREATED, to: CONFIRMED)
-    confirmOrder(ConfirmOrderInput) Order  withEvents OrderConfirmed
-}
-```
-````
-
-<!-- Source: orders-checkout-api/domain-model.zdl (trimmed). Data + state machine, APIs, events. -->
 
 ---
 layout: default
@@ -1257,10 +1140,10 @@ title: 'Executable Verification Contract'
 
 <div style="margin:-34px -55px -38px;height:457px;box-sizing:border-box;padding:10px;position:relative">
 <div style="height:100%;display:flex;align-items:center;justify-content:center">
-<Shot src="/behaviour-validation-hitl-baseline-afk.webp" todo="HITL / baseline / AFK" h="437px" />
+<Shot src="/behaviour-validation-loops-planes-full.webp" todo="Human in the loop / baseline / AFK loop with VC and EVC" h="437px" />
 </div>
 <div v-click class="evc-reveal">
-<Shot src="/behaviour-validation-loops-planes-full.webp" todo="Human in the loop / baseline / AFK loop with VC and EVC" h="437px" />
+<Shot src="/behaviour-validation-hitl-baseline-afk.webp" todo="HITL / baseline / AFK" h="437px" />
 </div>
 </div>
 
@@ -1278,22 +1161,20 @@ title: 'Executable Verification Contract'
 # Executable Verification Contract
 
 <ul class="bv">
-  <li><b>Acceptance examples</b>: given / when / then with concrete data and oracle values</li>
-  <li><b>Properties and invariants</b>: rules that must hold for any input</li>
-  <li><b>Stateful sequence tests</b>: generated sequences of operations, checking the invariants after each step</li>
-  <li><b>Forbidden scenarios</b>: things that must never happen, like refunding a payment that was never captured</li>
+  <li v-click>Specification by Example</li>
+  <li v-click>Acceptance TDD</li>
+  <li v-click>Property-Based Testing</li>
 </ul>
 
-<p class="bv-note">All need a known initial state or fixture (<i>given</i>), a set of actions (<i>when</i>), and the oracle (<i>then</i>).</p>
+<blockquote v-click class="bv-quote">Building this Executable Verification Contract <b>upfront</b> against real environments is the hard part.</blockquote>
 
-<blockquote class="bv-quote">Building this Executable Verification Contract <b>upfront</b> against real environments is the hard part, and the open question that drove this research.</blockquote>
+<!-- Well-known techniques to build the EVC: acceptance examples (given/when/then), properties and invariants, stateful sequence tests, forbidden scenarios. All need a known initial state (given), actions (when) and the oracle (then). The hard part: doing it upfront, against real environments. -->
 
 <style>
-.bv { list-style: none; margin: 10px 0 0; padding: 0; }
-.bv li { font-size: 22px !important; margin: 0.35em 0 !important; color: #31394d; }
+.bv { list-style: none; margin: 30px 0 0; padding: 0; }
+.bv li { font-size: 36px !important; font-weight: 700; margin: 0.5em 0 !important; color: #31394d; }
 .bv li::before { content: "▸"; margin-right: 0.5em; color: #3fb27f; }
-.bv-note { font-size: 18px !important; color: #4a5568; margin-top: 14px !important; }
-.bv-quote { font-size: 18px !important; border-left: 4px solid #3fb27f; padding-left: 12px; margin-top: 12px; color: #31394d; }
+.bv-quote { font-size: 24px !important; border-left: 4px solid #3fb27f; padding-left: 14px; margin-top: 36px; color: #31394d; }
 </style>
 
 ---
@@ -1331,16 +1212,57 @@ title: ''
 
 <h1 style="font-size:64px !important;text-align:center">Extra Ball</h1>
 
-<!-- Extra Ball 2/5: architectural manifest -->
+<!-- Extra Ball 2/5: architecture manifest -->
+
+---
+layout: section
+title: 'Architecture Manifest'
+---
+
+<h1 style="font-size:64px !important;text-align:center">Architecture Manifest</h1>
 
 ---
 layout: default
-title: 'Architectural Manifest'
+title: 'Architecture Manifest'
 ---
 
 <div style="margin:-34px -55px -38px;height:457px;box-sizing:border-box;padding:10px 0;display:flex;align-items:center;justify-content:center">
-<Shot todo="Image: Architectural Manifest" h="437px" />
+<Shot src="/015-release-to-manifest-loop.webp" todo="Release to manifest loop" h="437px" />
 </div>
+
+---
+layout: default
+title: 'Architecture Manifest'
+---
+
+<div class="am-yml">
+
+```yaml
+"orders-checkout":
+  id: "orders.checkout.orders-checkout"
+  repository: "orders-checkout-api"
+  version: "0.1.0"
+  artifacts:
+    - type: asyncapi
+      path: "asyncapi.yml"
+      version: "0.1.0"
+      releaseGroup: asyncapi-all
+    - type: asyncapi-client
+      path: "asyncapi-client.yml"
+      version: "0.1.0"
+      releaseGroup: asyncapi-all
+  consumers:
+    - "payments.payment-processing.payments-processing#asyncapi-client"
+    - "fulfillment.shipping.fulfillment-shipping#asyncapi-client"
+    - "notifications.customer-communications.notifications-consumer#asyncapi-client"
+```
+
+</div>
+
+<style>
+.am-yml { margin-top: 4px; }
+.am-yml .slidev-code { --slidev-code-font-size: 17px; --slidev-code-line-height: 1.38; }
+</style>
 
 ---
 layout: section
@@ -1353,11 +1275,11 @@ title: ''
 
 ---
 layout: default
-title: 'VS Code as a platform'
+title: 'Architecture Platform for VSCode'
 ---
 
 <div style="margin:-34px -55px -38px;height:457px;box-sizing:border-box;padding:10px 0;display:flex;align-items:center;justify-content:center">
-<Shot src="/015-zenwave-platform-asyncapi-preview.webp" todo="Screenshot: ZenWave platform in VS Code" h="437px" />
+<Shot src="/zenwave-platform-vscode.png" todo="Screenshot: ZenWave platform in VS Code" h="437px" />
 </div>
 
 ---
@@ -1367,7 +1289,27 @@ title: ''
 
 <h1 style="font-size:64px !important;text-align:center">Extra Ball</h1>
 
-<!-- Extra Ball 4/5: provisioning Kafka from AsyncAPI with Terraform -->
+<!-- Extra Ball 4/5: generating an EventCatalog from the Architecture Manifest -->
+
+---
+layout: default
+title: 'Generating an EventCatalog from Architecture Manifest'
+---
+
+<div style="margin:-34px -55px -38px;height:457px;box-sizing:border-box;padding:10px 0;display:flex;align-items:center;justify-content:center">
+<Shot src="/eventcatalog-screenshot-light.png" todo="Screenshot: Event Catalog" h="437px" />
+</div>
+
+<!-- The Event Catalog generated from the manifest. -->
+
+---
+layout: section
+title: ''
+---
+
+<h1 style="font-size:64px !important;text-align:center">Extra Ball</h1>
+
+<!-- Extra Ball 5/5: provisioning Kafka from AsyncAPI with Terraform -->
 
 ---
 layout: default
@@ -1380,32 +1322,12 @@ title: 'Provisioning Kafka from AsyncAPI with Terraform'
 
 ---
 layout: section
-title: ''
+title: 'Software Engineering in 2026'
 ---
 
-<h1 style="font-size:64px !important;text-align:center">Extra Ball</h1>
+<h1 style="font-size:64px !important;text-align:center">When Code Is Cheap</h1>
 
-<!-- Extra Ball 5/5: generating an EventCatalog from the Architecture Manifest -->
-
----
-layout: default
-title: 'Generating an EventCatalog from Architecture Manifest'
----
-
-<div style="margin:-34px -55px -38px;height:457px;box-sizing:border-box;padding:10px 0;position:relative">
-<div style="height:100%;display:flex;align-items:center;justify-content:center">
-<Shot src="/015-release-to-manifest-loop.webp" todo="Release to manifest loop" h="437px" />
-</div>
-<div v-click class="ec-reveal">
-<Shot src="/eventcatalog-screenshot-light.png" todo="Screenshot: Event Catalog" h="437px" />
-</div>
-</div>
-
-<!-- Click: the Event Catalog generated from the manifest. -->
-
-<style>
-.ec-reveal { position: absolute; inset: 0; padding: 10px 0; background: var(--iv-white, #fff); display: flex; align-items: center; justify-content: center; }
-</style>
+<!-- Closing the circle: back to the opening question. -->
 
 ---
 layout: section
@@ -1478,22 +1400,29 @@ hide: true
 
 ---
 layout: outro
-title: 'Thank you!'
+title: 'Contact'
 ---
 
-# Thank you!
+<div class="ct">
+  <img class="ct-photo" src="/ivangsa-springio-2025.webp" alt="Ivan Garcia Sainz-Aja" />
+  <div class="ct-copy">
+    <div class="ct-name">Ivan Garcia Sainz-Aja</div>
+    <div class="ct-role">Tech Lead &amp; Architect · Maintainer of ZenWave360</div>
+    <div class="ct-line"><ph-envelope-simple-bold class="ct-ic" />ivangsa@gmail.com</div>
+    <div class="ct-line"><ph-globe-bold class="ct-ic" />ivangsa.com</div>
+    <div class="ct-line"><ph-github-logo-bold class="ct-ic" />github.com/ZenWave360</div>
+  </div>
+</div>
 
-Slides, code and links<br>arcadia-editions.github.io/arcadia-editions-slides
-
-ivangsa.com
-
-<img class="iv-qr" src="/juego-slides-qr.svg" alt="QR code to these slides" />
-
-<p style="position:absolute;left:24px;bottom:12px;font-size:18px;color:#6b7785;margin:0">Ivan Garcia Sainz-Aja</p>
-<p style="position:absolute;right:24px;bottom:12px;font-size:18px;color:#6b7785;margin:0">Juego con Sentido · 24 November 2026</p>
+<!-- Ask: a pilot on one real business flow. Everything shown today runs end to end on Arcadia Editions; the pilot does the same on their domain and stack. -->
 
 <style>
-.ivangsa.closing .iv-body .iv-qr { width: 230px !important; height: 230px !important; right: 60px !important; bottom: 50px !important; }
+.ct { display: flex; align-items: center; gap: 56px; align-self: stretch; justify-content: center; height: 100%; }
+.ct-photo { width: 220px; height: 220px; border-radius: 50%; object-fit: cover; object-position: 50% 30%; border: 5px solid #00abc5; flex: none; }
+.ct-name { font-size: 40px; font-weight: 700; color: #31394d; line-height: 1.1; }
+.ct-role { font-size: 20px; color: #6b7785; margin: 8px 0 26px; }
+.ct-line { display: flex; align-items: center; font-size: 28px; font-weight: 700; color: #00abc5; margin: 10px 0; }
+.ct-ic { width: 30px; height: 30px; margin-right: 14px; color: #f7a81b; flex: none; }
 </style>
 
 ---
@@ -1531,6 +1460,7 @@ title: 'Resources'
 - [When code is cheap: the three pillars of agentic engineering](https://ivangsa.com/articles/three-pillars-of-agentic-engineering/)
 - [Three pillars: Domain-Driven Design as code](https://ivangsa.com/articles/three-pillars-domain-driven-design-as-code/)
 - [Three pillars: Formal Verification in the age of agentic engineering](https://ivangsa.com/articles/three-pillars-formal-verification/)
+- [Three pillars: Behaviour Validation in the age of agentic engineering](https://ivangsa.com/articles/three-pillars-behaviour-validation/)
 
 **Spec-Driven Development**
 
