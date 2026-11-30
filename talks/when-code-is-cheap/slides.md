@@ -292,6 +292,7 @@ title: 'Arcadia Editions @ GitHub'
 ---
 layout: default
 title: 'Too many balls in the air'
+hide: true
 ---
 
 <div style="margin:-34px -55px -38px;height:457px;box-sizing:border-box;padding:10px;display:flex;align-items:center;justify-content:center">
@@ -564,25 +565,14 @@ hide: true
 
 ---
 layout: default
-title: 'Connected Graph: Event Catalog'
----
-
-<div style="margin:-34px -55px -38px;height:457px;box-sizing:border-box;padding:10px 0;display:flex;align-items:center;justify-content:center">
-<Shot src="/eventcatalog-screenshot-light.png" todo="Screenshot: Event Catalog generated from ZFL + ZDLs" h="437px" />
-</div>
-
-
----
-layout: default
 title: 'LLMs reason on the graph too'
-clicks: 5
 ---
 
 <p style="margin:-10px 0 14px;font-size:26px;font-weight:700;text-align:center">“What happens to the stock if the payment is declined?”</p>
 
-<GraphTrace :step="$clicks" />
+<GraphTrace :step="5" />
 
-<p v-click="5" style="margin-top:10px;font-size:22px;text-align:center;color:#31394d">
+<p style="margin-top:10px;font-size:22px;text-align:center;color:#31394d">
 Stock is released <span style="color:#6b7785">(compensates reserveStock)</span> and the order is cancelled.
 </p>
 
@@ -811,7 +801,7 @@ title: 'When correct pieces behave incorrectly'
 <Shot src="/three-pillars-formal-verification-featured.webp" todo="FV featured: green services, one red path" h="437px" />
 </div>
 
-<p v-click class="cp-question">What about the scenarios we haven't thought of?</p>
+<p class="cp-question">What about the scenarios we haven't thought of?</p>
 
 <!-- Pillar 2. Easy: one endpoint, one topic. Hard: the system as a whole. Concurrent processes, events in any order, timers expire, operations fail, compensations fire. Each service correct in isolation, the system incorrect. We draw diagrams, walk scenarios, write tests... for the scenarios we thought of. Formal verification: describe pieces + interactions + what "correct" means (safety: bad never happens; liveness: good eventually happens). Model checker explores every reachable state and gives a counterexample. At design time, before any code. Reference: TLA+ (Lamport). -->
 
