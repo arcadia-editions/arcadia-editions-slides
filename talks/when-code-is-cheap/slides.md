@@ -1,11 +1,11 @@
 ---
 theme: ../../packages/theme-arcadia
-title: 'When Code Is Cheap'
+title: 'Software Engineering in 2026'
 routerMode: hash
 layout: section
 ---
 
-<h1 style="font-size:64px !important;text-align:center">Spec Driven Development</h1>
+<h1 style="font-size:64px !important;text-align:center">When Code Is Cheap</h1>
 
 ---
 layout: section
@@ -18,7 +18,7 @@ title: 'Software Engineering in 2026'
     <ul>
       <li v-click="3" class="p1"><ph-compass-bold class="ic" />Understanding the domain <span v-click="6" class="pillar">DDD as Code</span></li>
       <li v-click="4" class="p2"><ph-seal-check-bold class="ic" />Proving the design is correct <span v-click="7" class="pillar">Formal Verification</span></li>
-      <li v-click="5" class="p3"><ph-flask-bold class="ic" />Validating the result <span v-click="8" class="pillar">Behaviour Validation</span></li>
+      <li v-click="5" class="p3"><ph-flask-bold class="ic" />Validating the result <span v-click="8" class="pillar">Verification Contract</span></li>
     </ul>
   </li>
 </ul>
@@ -87,7 +87,7 @@ Today we focus on HITL. Everything until "Away from Keyboard" section is the HIT
 
 ---
 layout: section
-title: 'Software Engineering in 2026'
+title: 'Spec-Driven Development'
 ---
 
 <h1 style="font-size:64px !important;text-align:center">The problem</h1>
@@ -203,6 +203,29 @@ title: ''
 ---
 
 <h1 style="font-size:64px !important;text-align:center">EventStorming as Code</h1>
+
+---
+layout: default
+title: 'Event Storming: two zoom levels'
+---
+
+<div style="margin:-10px -55px 0;height:415px;display:flex;align-items:center;justify-content:center;padding:0 20px">
+<Shot src="/event-storming-two-levels.png" todo="Event Storming: process + design levels" h="405px" />
+</div>
+
+<!-- Two zoom levels we turn into code: Process Level (ZFL) and Design Level (ZDL). Big Picture stays on the wall. -->
+
+---
+layout: default
+title: 'ZFL: Process Level Event Storming as Code'
+---
+
+<div style="margin:-32px -55px -38px;height:455px;display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;padding:0 12px;box-sizing:border-box">
+<Shot src="/zfl-eventflow-code.png" todo="ZFL event flow code (screenshot)" h="440px" />
+<Shot src="/eventstorming-events-commands-policies.jpg" todo="Process Level Event Storming board" h="440px" />
+</div>
+
+<!-- ZFL: Process Level as code. Same mapping as ZDL: each sticky has its keyword. Built this year on top of the ZDL experience. -->
 
 ---
 layout: default
@@ -482,26 +505,6 @@ title: 'ZDL: Design Level Event Storming as Code'
 <div style="margin:-32px -55px -38px">
 <Shot src="/EventStorming-ZDL-Mapping.png" todo="2023 image: Event Storming design level mapped to ZDL" h="455px" />
 </div>
-
----
-layout: default
-title: 'ZenWave SDD skills'
----
-
-<p style="position:absolute;right:24px;bottom:12px;font-size:20px;color:#6b7785;margin:0">github.com/ZenWave360/zenwave-sdd</p>
-
-<div style="margin:-22px -55px 0">
-<Shot src="/zenwave-sdd-github.png" todo="Screenshot: skills repo in GitHub" h="400px" />
-</div>
-
-<!-- Not by hand: an AI skill in this repo reads the ZFL + the services to implement, and drafts one repo per system with a draft ZDL. Very complete draft; you still review it. -->
-
----
-layout: section
-title: 'Built to last'
----
-
-# Code is getting cheaper.
 
 ---
 layout: default
@@ -1213,37 +1216,106 @@ title: 'ZFL is not 100% of TLA+'
 
 ---
 layout: section
-title: 'Behaviour Validation'
+title: 'Verification Contract'
 ---
 
-<h1 style="font-size:64px !important;text-align:center">Behaviour Validation</h1>
+<h1 style="font-size:64px !important;text-align:center">Verification Contract</h1>
 
 <!-- Pillar 3: validating the result. -->
 
 ---
 layout: default
-title: 'Behaviour Validation'
+title: 'Verification Contract'
 ---
 
-# Behaviour Validation
+# Verification Contract
 
-<ul class="bv">
-  <li v-click>Specification by Example</li>
-  <li v-click>Acceptance TDD</li>
-  <li v-click>BDD</li>
+<ul class="vc">
+  <li>A list of <b>falsifiable guarantees</b> per requirement</li>
+  <li>Written in natural language, and <b>approved by a human</b></li>
+  <li>Stating <b>which techniques and evidence</b> are required to support each guarantee</li>
 </ul>
 
-<!-- TODO: content. Examples agreed and approved BEFORE handing the spec to the agent; independent check of the code it produces. -->
+<div style="margin:6px -40px 0">
+<Shot src="/who-verifies-the-builder-assurance-build-planes.png" todo="Assurance plane / build plane (Sion and April, Fig. 1)" h="265px" />
+</div>
+<div class="vc-src">Sion and April, <i>Who Verifies the Builder?</i> (2026), Fig. 1 (redrawn) · arxiv.org/abs/2610.28667</div>
+
+<!-- Term from Sion and April: a contract "stating what must be demonstrated before release". Assurance plane separate from build plane; Phase A spec-first without access to the implementation, frozen; Phase B implementation-aware; evidence → Assurance Report → human release decision. -->
 
 <style>
-.bv { list-style: none; margin: 30px 0 0; padding: 0; }
-.bv li { font-size: 36px !important; font-weight: 700; margin: 0.5em 0 !important; color: #31394d; }
-.bv li::before { content: "▸"; margin-right: 0.5em; color: #3fb27f; }
+.vc { list-style: none; margin: 4px 0 0; padding: 0; }
+.vc li { font-size: 22px !important; margin: 0.2em 0 !important; color: #31394d; }
+.vc li::before { content: "▸"; margin-right: 0.5em; color: #3fb27f; }
+.vc-src { text-align: right; font-size: 11px; color: #6b7785; margin-top: 2px; }
 </style>
 
 ---
 layout: default
-title: 'Deterministic generation'
+title: 'Executable Verification Contract'
+---
+
+<div style="margin:-34px -55px -38px;height:457px;box-sizing:border-box;padding:10px;position:relative">
+<div style="height:100%;display:flex;align-items:center;justify-content:center">
+<Shot src="/behaviour-validation-hitl-baseline-afk.webp" todo="HITL / baseline / AFK" h="437px" />
+</div>
+<div v-click class="evc-reveal">
+<Shot src="/behaviour-validation-loops-planes-full.webp" todo="Human in the loop / baseline / AFK loop with VC and EVC" h="437px" />
+</div>
+</div>
+
+<style>
+.evc-reveal { position: absolute; inset: 0; padding: 10px; background: var(--iv-white, #fff); display: flex; align-items: center; justify-content: center; }
+</style>
+
+<!-- VC and EVC produced in the human in the loop (Phase A in the human loop: agent drafts the EVC, human decides), frozen in an approved baseline, read-only for the agents. Phase B in the AFK loop produces the Assurance Report. Changes to VC/EVC go back to spec + human review, never through the implementing agent: shifting behaviour validation left. -->
+
+---
+layout: default
+title: 'Executable Verification Contract'
+---
+
+# Executable Verification Contract
+
+<ul class="bv">
+  <li><b>Acceptance examples</b>: given / when / then with concrete data and oracle values</li>
+  <li><b>Properties and invariants</b>: rules that must hold for any input</li>
+  <li><b>Stateful sequence tests</b>: generated sequences of operations, checking the invariants after each step</li>
+  <li><b>Forbidden scenarios</b>: things that must never happen, like refunding a payment that was never captured</li>
+</ul>
+
+<p class="bv-note">All need a known initial state or fixture (<i>given</i>), a set of actions (<i>when</i>), and the oracle (<i>then</i>).</p>
+
+<blockquote class="bv-quote">Building this Executable Verification Contract <b>upfront</b> against real environments is the hard part, and the open question that drove this research.</blockquote>
+
+<style>
+.bv { list-style: none; margin: 10px 0 0; padding: 0; }
+.bv li { font-size: 22px !important; margin: 0.35em 0 !important; color: #31394d; }
+.bv li::before { content: "▸"; margin-right: 0.5em; color: #3fb27f; }
+.bv-note { font-size: 18px !important; color: #4a5568; margin-top: 14px !important; }
+.bv-quote { font-size: 18px !important; border-left: 4px solid #3fb27f; padding-left: 12px; margin-top: 12px; color: #31394d; }
+</style>
+
+---
+layout: section
+title: ''
+---
+
+<h1 style="font-size:64px !important;text-align:center">Extra Ball</h1>
+
+<!-- Extra Ball 1/5: deterministic code generation -->
+
+---
+layout: section
+title: 'Deterministic Generation'
+---
+
+<h1 style="font-size:64px !important;text-align:center">Deterministic Generation</h1>
+
+
+---
+layout: default
+title: 'Deterministic Generation'
 ---
 
 <div style="margin:-34px -55px -38px;height:457px;box-sizing:border-box;padding:10px 0;display:flex;align-items:center;justify-content:center">
@@ -1251,6 +1323,89 @@ title: 'Deterministic generation'
 </div>
 
 <!-- Flashback: ZenWave -->
+
+---
+layout: section
+title: ''
+---
+
+<h1 style="font-size:64px !important;text-align:center">Extra Ball</h1>
+
+<!-- Extra Ball 2/5: architectural manifest -->
+
+---
+layout: default
+title: 'Architectural Manifest'
+---
+
+<div style="margin:-34px -55px -38px;height:457px;box-sizing:border-box;padding:10px 0;display:flex;align-items:center;justify-content:center">
+<Shot todo="Image: Architectural Manifest" h="437px" />
+</div>
+
+---
+layout: section
+title: ''
+---
+
+<h1 style="font-size:64px !important;text-align:center">Extra Ball</h1>
+
+<!-- Extra Ball 3/5: VS Code platform -->
+
+---
+layout: default
+title: 'VS Code as a platform'
+---
+
+<div style="margin:-34px -55px -38px;height:457px;box-sizing:border-box;padding:10px 0;display:flex;align-items:center;justify-content:center">
+<Shot src="/015-zenwave-platform-asyncapi-preview.webp" todo="Screenshot: ZenWave platform in VS Code" h="437px" />
+</div>
+
+---
+layout: section
+title: ''
+---
+
+<h1 style="font-size:64px !important;text-align:center">Extra Ball</h1>
+
+<!-- Extra Ball 4/5: provisioning Kafka from AsyncAPI with Terraform -->
+
+---
+layout: default
+title: 'Provisioning Kafka from AsyncAPI with Terraform'
+---
+
+<div style="margin:-34px -55px -38px;height:457px;box-sizing:border-box;padding:10px 0;display:flex;align-items:center;justify-content:center">
+<Shot src="/015-public-vs-client-contract.webp" todo="Public vs client contract" h="437px" />
+</div>
+
+---
+layout: section
+title: ''
+---
+
+<h1 style="font-size:64px !important;text-align:center">Extra Ball</h1>
+
+<!-- Extra Ball 5/5: generating an EventCatalog from the Architecture Manifest -->
+
+---
+layout: default
+title: 'Generating an EventCatalog from Architecture Manifest'
+---
+
+<div style="margin:-34px -55px -38px;height:457px;box-sizing:border-box;padding:10px 0;position:relative">
+<div style="height:100%;display:flex;align-items:center;justify-content:center">
+<Shot src="/015-release-to-manifest-loop.webp" todo="Release to manifest loop" h="437px" />
+</div>
+<div v-click class="ec-reveal">
+<Shot src="/eventcatalog-screenshot-light.png" todo="Screenshot: Event Catalog" h="437px" />
+</div>
+</div>
+
+<!-- Click: the Event Catalog generated from the manifest. -->
+
+<style>
+.ec-reveal { position: absolute; inset: 0; padding: 10px 0; background: var(--iv-white, #fff); display: flex; align-items: center; justify-content: center; }
+</style>
 
 ---
 layout: section
@@ -1263,7 +1418,7 @@ title: 'Software Engineering in 2026'
     <ul>
       <li class="p1"><ph-compass-bold class="ic" />Understanding the domain <span v-click="1" class="pillar">DDD as Code</span></li>
       <li class="p2"><ph-seal-check-bold class="ic" />Proving the design is correct <span v-click="2" class="pillar">Formal Verification</span></li>
-      <li class="p3"><ph-flask-bold class="ic" />Validating the result <span v-click="3" class="pillar">Behaviour Validation</span></li>
+      <li class="p3"><ph-flask-bold class="ic" />Validating the result <span v-click="3" class="pillar">Verification Contract</span></li>
     </ul>
   </li>
 </ul>
