@@ -251,6 +251,15 @@ title: 'ZDL: Design Level Event Storming as Code'
 <!-- ZDL: Design Level as code. Built 2023, in production projects for 4 years. Gave me the experience building DSLs, parsers and IDE editors (highlighting, autocomplete, preview). -->
 
 ---
+layout: section
+title: ''
+---
+
+<h1 style="font-size:64px !important;text-align:center">How do I know it works?</h1>
+
+<!-- Leave the question open for a moment. Answer: I built a fictional company with them. -->
+
+---
 layout: cover
 title: 'Arcadia Editions'
 ---
@@ -288,6 +297,113 @@ title: 'Arcadia Editions @ GitHub'
 <Shot src="/arcadia-editions-github-screenshot.png" todo="Screenshot: Arcadia Editions GitHub org main page" h="405px" />
 </div>
 
+
+---
+layout: default
+title: 'Arcadia Editions in numbers'
+---
+
+<p class="hw-lead">I built Arcadia Editions using <b>only the models as specs</b> for the agents</p>
+
+<div class="hw-grid">
+<div>
+<table class="ms">
+<thead><tr><th></th><th>LOC</th><th>NCLOC</th><th>Tokens (est.)</th></tr></thead>
+<tbody>
+<tr class="zfl"><td>place-order-flow.zfl</td><td>346</td><td>178</td><td>~3.5k</td></tr>
+<tr><td>orders-checkout.zdl</td><td>184</td><td>149</td><td>~1.5k</td></tr>
+<tr><td>catalog-inventory.zdl</td><td>263</td><td>193</td><td>~1.9k</td></tr>
+<tr><td>catalog-products.zdl</td><td>107</td><td>90</td><td>~0.7k</td></tr>
+<tr><td>payments-processing.zdl</td><td>252</td><td>174</td><td>~2.2k</td></tr>
+<tr><td>fulfillment-shipping.zdl</td><td>157</td><td>117</td><td>~1.2k</td></tr>
+<tr><td>notifications-consumer.zdl</td><td>145</td><td>116</td><td>~1.1k</td></tr>
+</tbody>
+<tfoot><tr><td>Total</td><td>1,454</td><td>1,017</td><td>~14k</td></tr></tfoot>
+</table>
+</div>
+<div>
+
+<div class="tree">
+  <div class="tn model">ZFL + ZDL</div>
+  <div class="kids">
+    <div class="row">
+      <div class="tn impl"><ph-cube-bold />Modular monolith</div>
+      <div class="kids">
+        <div class="tn impl"><ph-coffee-bold />Spring Boot · Java</div>
+        <div class="tn impl"><ph-code-bold />Spring Boot · Kotlin</div>
+        <div class="tn impl"><ph-atom-bold />Quarkus</div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="tn wip"><ph-circles-four-bold />Microservices</div>
+      <div class="kids">
+        <div class="tn svc"><ph-hexagon-bold />orders-checkout</div>
+        <div class="tn svc"><ph-hexagon-bold />catalog-inventory</div>
+        <div class="tn svc"><ph-hexagon-bold />payments-processing</div>
+        <div class="tn svc"><ph-hexagon-bold />fulfillment-shipping</div>
+        <div class="tn svc"><ph-hexagon-bold />notifications-consumer</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>
+</div>
+
+<div class="ctx">
+  <div class="ctx-lbls top"><span class="l-sys">▼ whole system ~14k</span></div>
+  <div class="ctx-bar">
+    <div class="ctx-smart" style="width:10%"></div>
+    <div class="ctx-sys" style="width:1.4%"></div>
+  </div>
+  <div class="ctx-lbls">
+    <span class="l-smart" style="left:10%">▲ smart zone ~100k</span>
+    <span class="l-all">Opus 5.5 context · 1M ▲</span>
+  </div>
+</div>
+
+<!-- One module = ZFL + its ZDL ≈ 5–7k tokens: an agent working on one module loads even less. Not theory: I tried it. Same models (ZFL + ZDL) as the only spec. Java and Kotlin monoliths are the mature ones; Quarkus and microservices are WIP. Counted from the repos (git ls-files, 2026-11-30): models = arcadia-editions-modulith-api ZDLs + place-order-flow.zfl; NCLOC = non-blank, non-comment lines; tokens = chars/4; classes = .java files per module (src/main, src/test), excluding package-info and shared config. -->
+
+<style>
+.hw-lead { font-size: 22px !important; color: #31394d; margin: -14px 0 10px !important; }
+.hw-grid { display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: center; margin: 16px -40px 0 -30px; }
+.tree, .tree .row { display: flex; align-items: center; }
+.tree .kids { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin-left: 12px; padding-left: 12px; }
+.tree .kids > * { position: relative; }
+.tree .kids > *::before { content: ""; position: absolute; left: -12px; top: 50%; width: 12px; border-top: 2px solid #31394d; }
+.tree .kids > *::after { content: ""; position: absolute; left: -12px; top: -3px; bottom: -3px; border-left: 2px solid #31394d; }
+.tree .kids > *:first-child::after { top: 50%; }
+.tree .kids > *:last-child::after { bottom: 50%; }
+.tree .kids > *:only-child::after { display: none; }
+.tree .tn { position: relative; display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; border-radius: 8px; padding: 4px 9px; font-size: 12px; font-weight: 600; border: 1.5px solid; }
+.tree .row > .tn::after, .tree > .tn::after { content: ""; position: absolute; right: -13.5px; top: 50%; width: 12px; border-top: 2px solid #31394d; }
+.tree .tn svg { display: block; width: 14px; height: 14px; flex: none; margin: 0 !important; }
+.tree .model { background: #f7a81b; border-color: #d98f0a; color: #31394d; font-size: 14px; }
+.tree .impl { background: #00abc5; border-color: #008ba1; color: #fff; }
+.tree .wip { background: #e2e8f0; border-color: #9aa5b1; color: #6b7785; }
+.tree .svc { background: #e2e8f0; border-color: #9aa5b1; color: #6b7785; font-size: 11px; font-weight: 500; padding: 3px 8px; }
+.tree .svc svg { width: 12px; height: 12px; }
+.hw-grid h3 { font-size: 17px !important; margin: 0 0 4px !important; color: #31394d; }
+.hw-grid .mermaid, .hw-grid svg { margin: 0 auto 8px; }
+.ms { width: 88%; margin: 0 auto; border-collapse: collapse; font-size: 14px; }
+.ms th, .ms td { padding: 3px 8px !important; border-bottom: 1px solid #e2e8f0; text-align: right; white-space: nowrap; }
+.ms th:first-child, .ms td:first-child { text-align: left; }
+.ms thead th { color: #6b7785; font-weight: 700; }
+.ms tr.zfl td:first-child { color: #d98f0a; font-weight: 700; }
+.ms tbody td:first-child { color: #008ba1; }
+.ms tfoot td { font-weight: 700; border-top: 2px solid #31394d; border-bottom: none; color: #31394d !important; }
+.ms-note { font-size: 13px !important; margin-top: 10px !important; color: #31394d; text-align: center; }
+.ctx { margin: 14px 0 0 -10px; }
+.ctx-bar { position: relative; height: 24px; background: #e2e8f0; border-radius: 5px; overflow: hidden; }
+.ctx-smart { position: absolute; left: 0; top: 0; height: 100%; background: #b5e3cc; border-right: 2px solid #3fb27f; }
+.ctx-sys { position: absolute; left: 0; top: 0; height: 100%; background: #f7a81b; min-width: 4px; }
+.ctx-lbls { position: relative; height: 20px; margin-top: 4px; font-size: 13px; font-weight: 700; }
+.ctx-lbls span { position: absolute; top: 0; white-space: nowrap; }
+.l-sys { left: 0; color: #d98f0a; }
+.l-smart { transform: translateX(-6px); color: #3fb27f; }
+.ctx-lbls.top { margin: 0 0 3px; }
+.l-all { right: 0; color: #6b7785; }
+</style>
 
 ---
 layout: default
@@ -495,6 +611,33 @@ title: 'Built to last'
 </style>
 
 <!-- Agentic coding makes code cheap. Rewrite the app in a year. Data, APIs, events must last. -->
+
+---
+layout: default
+title: 'Built to last: Data'
+---
+
+<div style="margin:-34px -55px -38px;height:457px;box-sizing:border-box;padding:2px 10px 0;display:flex;align-items:flex-start;justify-content:center">
+<Shot src="/zdl-data.png" todo="ZDL: Order aggregate" h="438px" />
+</div>
+
+---
+layout: default
+title: 'Built to last: APIs'
+---
+
+<div style="margin:-34px -55px -38px;height:457px;box-sizing:border-box;padding:2px 10px 0;display:flex;align-items:flex-start;justify-content:center">
+<Shot src="/zdl-apis.png" todo="ZDL: OrdersCheckoutService" h="425px" />
+</div>
+
+---
+layout: default
+title: 'Built to last: Events'
+---
+
+<div style="margin:-34px -55px -38px;height:457px;box-sizing:border-box;padding:10px;display:flex;align-items:center;justify-content:center">
+<Shot src="/zdl-events.png" todo="ZDL: OrderConfirmed event" h="400px" />
+</div>
 
 ---
 layout: default
@@ -1101,26 +1244,40 @@ layout: default
 title: 'Verification Contract'
 ---
 
-# Verification Contract
+<div class="vc-center" style="margin:-34px -40px -38px">
+<Shot src="/who-verifies-the-builder-assurance-build-planes.png" todo="Assurance plane / build plane (Sion and April, Fig. 1)" h="380px" />
+<p class="vc-src">Sion and April, <a href="https://arxiv.org/abs/2610.28667" target="_blank"><i>Who Verifies the Builder?</i></a> (2026), Fig. 1 (redrawn) · arxiv.org/abs/2610.28667</p>
+</div>
+
+<!-- Term from Sion and April: a contract "stating what must be demonstrated before release". Assurance plane separate from build plane; Phase A spec-first without access to the implementation, frozen; Phase B implementation-aware; evidence → Assurance Report → human release decision. -->
+
+<style>
+.vc-center { height: 457px; display: flex; flex-direction: column; justify-content: center; }
+.vc-src { text-align: center; font-size: 16px !important; color: #6b7785; margin-top: 10px !important; }
+.vc-src a { color: #008ba1; }
+</style>
+
+---
+layout: default
+title: 'Verification Contract'
+---
+
+<div class="vc-center" style="margin:-34px 0 -38px">
+<p class="vc-lead">As Sion and April define it, a Verification Contract is:</p>
 
 <ul class="vc">
   <li>A list of <b>falsifiable guarantees</b> per requirement</li>
   <li>Written in natural language, and <b>approved by a human</b></li>
   <li>Stating <b>which techniques and evidence</b> are required to support each guarantee</li>
 </ul>
-
-<div style="margin:6px -40px 0">
-<Shot src="/who-verifies-the-builder-assurance-build-planes.png" todo="Assurance plane / build plane (Sion and April, Fig. 1)" h="265px" />
 </div>
-<div class="vc-src">Sion and April, <i>Who Verifies the Builder?</i> (2026), Fig. 1 (redrawn) · arxiv.org/abs/2610.28667</div>
-
-<!-- Term from Sion and April: a contract "stating what must be demonstrated before release". Assurance plane separate from build plane; Phase A spec-first without access to the implementation, frozen; Phase B implementation-aware; evidence → Assurance Report → human release decision. -->
 
 <style>
-.vc { list-style: none; margin: 4px 0 0; padding: 0; }
-.vc li { font-size: 22px !important; margin: 0.2em 0 !important; color: #31394d; }
-.vc li::before { content: "▸"; margin-right: 0.5em; color: #3fb27f; }
-.vc-src { text-align: right; font-size: 11px; color: #6b7785; margin-top: 2px; }
+.vc-center { height: 457px; display: flex; flex-direction: column; justify-content: center; }
+.vc-lead { font-size: 26px !important; color: #6b7785; margin: 0 !important; }
+.vc { list-style: none; margin: 30px 0 0; padding: 0; }
+.vc li { font-size: 28px !important; margin: 0.6em 0 !important; color: #31394d; padding-left: 1.2em; text-indent: -1.2em; }
+.vc li::before { content: "▸"; display: inline-block; width: 1.2em; text-indent: 0; color: #3fb27f; }
 </style>
 
 ---
@@ -1216,15 +1373,6 @@ layout: default
 title: 'Architecture Manifest'
 ---
 
-<div style="margin:-34px -55px -38px;height:457px;box-sizing:border-box;padding:10px 0;display:flex;align-items:center;justify-content:center">
-<Shot src="/015-release-to-manifest-loop.webp" todo="Release to manifest loop" h="437px" />
-</div>
-
----
-layout: default
-title: 'Architecture Manifest'
----
-
 <div class="am-yml">
 
 ```yaml
@@ -1255,13 +1403,13 @@ title: 'Architecture Manifest'
 </style>
 
 ---
-layout: section
-title: ''
+layout: default
+title: 'Architecture Manifest'
 ---
 
-<h1 style="font-size:64px !important;text-align:center">Extra Ball</h1>
-
-<!-- Extra Ball 3/5: VS Code platform -->
+<div style="margin:-34px -55px -38px;height:457px;box-sizing:border-box;padding:10px 0;display:flex;align-items:center;justify-content:center">
+<Shot src="/015-release-to-manifest-loop.webp" todo="Release to manifest loop" h="437px" />
+</div>
 
 ---
 layout: default
