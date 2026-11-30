@@ -393,7 +393,7 @@ title: 'Arcadia Editions in numbers'
 .ms tbody td:first-child { color: #008ba1; }
 .ms tfoot td { font-weight: 700; border-top: 2px solid #31394d; border-bottom: none; color: #31394d !important; }
 .ms-note { font-size: 13px !important; margin-top: 10px !important; color: #31394d; text-align: center; }
-.ctx { margin: 14px 0 0 -10px; }
+.ctx { margin: 36px 0 0 -10px; }
 .ctx-bar { position: relative; height: 24px; background: #e2e8f0; border-radius: 5px; overflow: hidden; }
 .ctx-smart { position: absolute; left: 0; top: 0; height: 100%; background: #b5e3cc; border-right: 2px solid #3fb27f; }
 .ctx-sys { position: absolute; left: 0; top: 0; height: 100%; background: #f7a81b; min-width: 4px; }
