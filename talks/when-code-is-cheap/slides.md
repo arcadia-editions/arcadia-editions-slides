@@ -1,6 +1,7 @@
 ---
 theme: ../../packages/theme-arcadia
 title: 'Software Engineering in 2026'
+titleTemplate: 'When Code Is Cheap'
 routerMode: hash
 layout: section
 ---
