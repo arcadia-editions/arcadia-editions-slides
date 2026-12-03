@@ -336,7 +336,7 @@ title: 'Arcadia Editions in numbers'
       </div>
     </div>
     <div class="row">
-      <div class="tn wip"><ph-circles-four-bold />Microservices</div>
+      <div class="tn impl"><ph-circles-four-bold />Microservices</div>
       <div class="kids">
         <div class="tn svc"><ph-hexagon-bold />orders-checkout</div>
         <div class="tn svc"><ph-hexagon-bold />catalog-inventory</div>
@@ -363,7 +363,7 @@ title: 'Arcadia Editions in numbers'
   </div>
 </div>
 
-<!-- One module = ZFL + its ZDL ≈ 5–7k tokens: an agent working on one module loads even less. Not theory: I tried it. Same models (ZFL + ZDL) as the only spec. Java and Kotlin monoliths are the mature ones; Quarkus and microservices are WIP. Counted from the repos (git ls-files, 2026-11-30): models = arcadia-editions-modulith-api ZDLs + place-order-flow.zfl; NCLOC = non-blank, non-comment lines; tokens = chars/4; classes = .java files per module (src/main, src/test), excluding package-info and shared config. -->
+<!-- One module = ZFL + its ZDL ≈ 5–7k tokens: an agent working on one module loads even less. Not theory: I tried it. Same models (ZFL + ZDL) as the only spec. Java and Kotlin monoliths and the microservices are done; Quarkus is experimental. Counted from the repos (git ls-files, 2026-11-30): models = arcadia-editions-modulith-api ZDLs + place-order-flow.zfl; NCLOC = non-blank, non-comment lines; tokens = chars/4; classes = .java files per module (src/main, src/test), excluding package-info and shared config. -->
 
 <style>
 .hw-lead { font-size: 22px !important; color: #31394d; margin: -14px 0 10px !important; }
@@ -382,7 +382,7 @@ title: 'Arcadia Editions in numbers'
 .tree .model { background: #f7a81b; border-color: #d98f0a; color: #31394d; font-size: 14px; }
 .tree .impl { background: #00abc5; border-color: #008ba1; color: #fff; }
 .tree .wip { background: #e2e8f0; border-color: #9aa5b1; color: #6b7785; }
-.tree .svc { background: #e2e8f0; border-color: #9aa5b1; color: #6b7785; font-size: 11px; font-weight: 500; padding: 3px 8px; }
+.tree .svc { background: #e6f7fa; border-color: #00abc5; color: #31394d; font-size: 11px; font-weight: 500; padding: 3px 8px; }
 .tree .svc svg { width: 12px; height: 12px; }
 .hw-grid h3 { font-size: 17px !important; margin: 0 0 4px !important; color: #31394d; }
 .hw-grid .mermaid, .hw-grid svg { margin: 0 auto 8px; }
