@@ -8,6 +8,59 @@ layout: section
 
 <h1 style="font-size:64px !important;text-align:center">When Code Is Cheap</h1>
 
+<p style="text-align:center;font-size:24px;color:#6b7785;margin-top:6px !important">Part 2 · Coruña JUG · 17 December 2026</p>
+
+<!-- Second time at Coruña JUG. Last time (19 Nov) was the first public outing of DDD as Code and the door to formal verification. This one is recorded: the first part is a fast recap for whoever was not there; the rest is what happened when the side project became a project. -->
+
+---
+layout: about-me
+title: ''
+---
+
+<img class="iv-about-photo" src="/ivangsa-springio-2025.webp" alt="Ivan Garcia Sainz-Aja speaking at Spring I/O 2025" style="width:300px;aspect-ratio:3/4;border-radius:8px;object-position:center" />
+
+<div class="iv-about-copy">
+  <h1 class="iv-about-name">Ivan Garcia Sainz-Aja</h1>
+  <p class="iv-about-handle">ivangsa@gmail.com · ivangsa.com</p>
+  <ul class="iv-about-list">
+    <li><strong>Tech Lead</strong> &amp; <strong>Architect</strong>, 20+ years</li>
+    <li><strong>Spring Boot</strong> ecosystem expert</li>
+    <li>AsyncAPI <strong>TSC Member</strong> and <strong>Ambassador</strong></li>
+    <li>Maintainer of <strong>ZenWave360</strong></li>
+  </ul>
+</div>
+
+<!-- Why me: ZDL in production since 2023, ZFL this year. Arcadia Editions: why I built it. -->
+
+---
+layout: default
+title: 'Five weeks later'
+---
+
+<p class="nw-lead">From <span class="side">side project</span> to <span class="proj">project</span>: what is new since 19 November</p>
+
+<ul class="nw">
+  <li v-click><ph-columns-bold class="ic" /><b>Four pillars</b>, not three: keeping entropy low</li>
+  <li v-click><ph-chart-bar-bold class="ic" /><b>The ledger</b>: what the agents did with the models, in numbers</li>
+  <li v-click><ph-graph-bold class="ic" /><b>Closer to TLA+</b>: correlations, rules and invariants, and a deterministic model checker in the parser</li>
+  <li v-click><ph-files-bold class="ic" /><b>Template sets</b>: your own deterministic generator, plain text files, no Java toolkit</li>
+  <li v-click><ph-browser-bold class="ic" /><b>Self-contained systems</b>: the model now describes the UI too</li>
+</ul>
+
+<p v-click class="nw-thread">Deterministic where you can, LLM where you must.</p>
+
+<!-- Agenda and thread of the talk. Every new piece follows the same pattern: a deterministic step first (parser, explorer, generator), the LLM on top of what it produced. First, a fast recap for the recording. -->
+
+<style>
+.nw-lead { font-size: 26px !important; font-weight: 700; color: #31394d; margin: -8px 0 18px !important; }
+.nw-lead .side { color: #6b7785; text-decoration: line-through; }
+.nw-lead .proj { color: #00abc5; }
+.nw { list-style: none; margin: 0; padding: 0; }
+.nw li { font-size: 24px !important; margin: 0.45em 0 !important; color: #31394d; }
+.nw .ic { display: inline-block; width: 1.1em; height: 1.1em; margin-right: 0.5em; vertical-align: -0.2em; color: #00abc5; }
+.nw-thread { margin-top: 22px !important; padding: 10px 16px; background: #fff; border-left: 6px solid #9b6bd6; box-shadow: 0 4px 14px rgba(49,57,77,.18); font-size: 26px; font-weight: 700; color: #31394d; text-align: center; }
+</style>
+
 ---
 layout: section
 title: 'Software Engineering in 2026'
@@ -17,25 +70,28 @@ title: 'Software Engineering in 2026'
   <li v-click="1"><ph-code-bold class="ic code" />Generating <span class="code">code</span> becomes cheap</li>
   <li v-click="2"><ph-magnifying-glass-bold class="ic verify" /><span class="verify">Design and verification</span> still not
     <ul>
-      <li v-click="3" class="p1"><ph-compass-bold class="ic" />Understanding the domain <span v-click="6" class="pillar">DDD as Code</span></li>
-      <li v-click="4" class="p2"><ph-seal-check-bold class="ic" />Proving the design is correct <span v-click="7" class="pillar">Formal Verification</span></li>
-      <li v-click="5" class="p3"><ph-flask-bold class="ic" />Validating the result <span v-click="8" class="pillar">Verification Contract</span></li>
+      <li v-click="3" class="p1"><ph-compass-bold class="ic" />Understanding the domain <span v-click="7" class="pillar">DDD as Code</span></li>
+      <li v-click="4" class="p2"><ph-seal-check-bold class="ic" />Proving the design is correct <span v-click="8" class="pillar">Formal Verification</span></li>
+      <li v-click="5" class="p3"><ph-flask-bold class="ic" />Validating the result <span v-click="9" class="pillar">Verification Contract</span></li>
+      <li v-click="6" class="p4"><ph-stack-bold class="ic" />Keeping entropy low <span v-click="10" class="pillar">Deterministic Architecture</span><span v-click="6" class="new">new</span></li>
     </ul>
   </li>
 </ul>
 
-<!-- Answer to the Markdown problem: when code is cheap, what remains are the three pillars of software engineering. Clicks 3-5: the three problems; 6-8: the technique for each (DDD, FV, SbE). All three happen BEFORE handing the spec to the agent. -->
+<!-- When code is cheap, what is not cheap. Last time: three pillars. The fourth came from the data: agents no longer write slop code, they write slop architecture, and entropy grows with speed. Clicks 3-6 the problems, 7-10 the technique for each. -->
 
 <style>
 .opening-list { list-style: none; margin: 0; padding: 0; text-align: left; }
-.opening-list li { font-size: 40px !important; font-weight: 700; line-height: 1.3 !important; margin: 0.5em 0 !important; color: #31394d; }
+.opening-list li { font-size: 38px !important; font-weight: 700; line-height: 1.3 !important; margin: 0.45em 0 !important; color: #31394d; }
 .opening-list .ic { display: inline-block; width: 1.1em; height: 1.1em; margin-right: 0.5em; vertical-align: -0.2em; color: #6b7785; }
-.opening-list ul { list-style: none; margin: 0.5em 0 0 1.6em; padding: 0; }
-.opening-list ul li { font-size: 32px !important; font-weight: 700; margin: 0.45em 0 !important; }
+.opening-list ul { list-style: none; margin: 0.4em 0 0 1.6em; padding: 0; }
+.opening-list ul li { font-size: 28px !important; font-weight: 700; margin: 0.35em 0 !important; }
 .opening-list .pillar { margin-left: 0.4em; padding: 0 0.35em; border-radius: 6px; font-size: 0.8em; color: #fff; }
 .opening-list .p1 .pillar { background: #00abc5; }
 .opening-list .p2 .pillar { background: #f7a81b; color: #31394d; }
 .opening-list .p3 .pillar { background: #3fb27f; }
+.opening-list .p4 .pillar { background: #9b6bd6; }
+.opening-list .new { margin-left: 0.5em; font-size: 0.55em; color: #9b6bd6; border: 2px solid #9b6bd6; border-radius: 4px; padding: 0 0.3em; vertical-align: 0.3em; }
 .opening-list .code { color: #00abc5; }
 .opening-list .verify { color: #f7a81b; }
 </style>
@@ -43,6 +99,7 @@ title: 'Software Engineering in 2026'
 ---
 layout: default
 title: 'The three pillars of agentic engineering'
+hide: true
 ---
 
 <div style="margin:-34px -55px -38px;height:457px;box-sizing:border-box;padding:10px;display:flex;align-items:center;justify-content:center">
@@ -103,18 +160,6 @@ title: 'Markdown is the bottleneck'
 </div>
 
 <!-- Only the problem: LLMs generate Markdown faster than anyone can read it. The developer drowns. Leads into "Markdown is the bottleneck". -->
-
----
-layout: default
-title: 'The problem: Markdown is the bottleneck'
-hide: true
----
-
-<div style="margin:-34px -55px -38px;height:457px;box-sizing:border-box;padding:10px;display:flex;align-items:center;justify-content:center">
-<Shot src="/markdown-is-the-bottleneck-featured.webp" todo="Markdown is the bottleneck (blog featured image)" h="437px" />
-</div>
-
-<!-- The problem. LLMs write Markdown faster than any human can read it. Nobody reads it all; decisions slip in as "approved". Reading Markdown is the bottleneck. -->
 
 ---
 layout: section
@@ -218,6 +263,36 @@ title: 'Event Storming: two zoom levels'
 
 ---
 layout: default
+title: 'Process Level Event Storming'
+---
+
+<div class="pes">
+<div class="pes-img">
+<Shot src="/eventstorming-events-commands-policies.jpg" todo="Process Level Event Storming board" h="400px" />
+</div>
+<ul class="pes-legend">
+  <li><span class="st ev"></span><span><b>Events</b>: business facts, in the past</span></li>
+  <li><span class="st cmd"></span><span><b>Commands</b>: what makes them happen</span></li>
+  <li><span class="st pol"></span><span><b>Policies</b>: <i>whenever X, then Y</i>, the business rules between them</span></li>
+  <li><span class="st sys"></span><span><b>Systems</b>: who owns each command</span></li>
+</ul>
+</div>
+
+<!-- For the recording. Process Level Event Storming: one business process, end to end, across systems. The key element is not the events but the policies: the rules that connect one fact to the next command. That is what ZFL captures. -->
+
+<style>
+.pes { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 26px; align-items: center; margin-top: -10px; }
+.pes-img { min-width: 0; overflow: hidden; }
+.pes-img img { max-width: 100%; height: auto !important; }
+.pes-legend { list-style: none; margin: 0; padding: 0; }
+.pes-legend li { font-size: 20px !important; line-height: 1.3 !important; margin: 0.7em 0 !important; color: #31394d; display: flex; align-items: center; gap: 12px; }
+.pes-legend li span, .pes-legend li b, .pes-legend li i { font-size: 20px !important; line-height: 1.3 !important; }
+.pes-legend .st { flex: none; width: 26px; height: 26px; box-shadow: 0 2px 6px rgba(49,57,77,.25); }
+.st.ev { background: #f7a81b; } .st.cmd { background: #4da3e8; } .st.pol { background: #b48ad8; } .st.sys { background: #f4a6c2; }
+</style>
+
+---
+layout: default
 title: 'ZFL: Process Level Event Storming as Code'
 ---
 
@@ -227,242 +302,6 @@ title: 'ZFL: Process Level Event Storming as Code'
 </div>
 
 <!-- ZFL: Process Level as code. Same mapping as ZDL: each sticky has its keyword. Built this year on top of the ZDL experience. -->
-
----
-layout: default
-title: 'ZFL: Process Level Event Storming as Code'
-hide: true
----
-
-<div style="margin:-34px -55px -38px;height:457px;box-sizing:border-box;padding:10px;display:flex;align-items:center;justify-content:center">
-<Shot src="/event-storming-zfl-eventflow-and-systems.webp" todo="ZFL editor + event flow + systems" h="437px" />
-</div>
-
-<!-- ZFL: Process Level as code. Built this year on top of the ZDL experience. Delivers what it promises so far, but not production-proven yet. -->
-
----
-layout: default
-title: 'ZDL: Design Level Event Storming as Code'
----
-
-<div style="margin:-32px -55px -38px">
-<Shot src="/EventStorming-ZDL-Mapping.png" todo="2023 image: Event Storming design level mapped to ZDL" h="455px" />
-</div>
-
-<!-- ZDL: Design Level as code. Built 2023, in production projects for 4 years. Gave me the experience building DSLs, parsers and IDE editors (highlighting, autocomplete, preview). -->
-
----
-layout: section
-title: ''
----
-
-<h1 style="font-size:64px !important;text-align:center">How do I know it works?</h1>
-
-<!-- Leave the question open for a moment. Answer: I built a fictional company with them. -->
-
----
-layout: cover
-title: 'Arcadia Editions'
----
-
-<Shot src="/arcadia-editions-logo.png" todo="Arcadia Editions logo (centered)"" />
-
----
-layout: about-me
-title: ''
----
-
-<img class="iv-about-photo" src="/ivangsa-springio-2025.webp" alt="Ivan Garcia Sainz-Aja speaking at Spring I/O 2025" style="width:300px;aspect-ratio:3/4;border-radius:8px;object-position:center" />
-
-<div class="iv-about-copy">
-  <h1 class="iv-about-name">Ivan Garcia Sainz-Aja</h1>
-  <p class="iv-about-handle">ivangsa@gmail.com · ivangsa.com</p>
-  <ul class="iv-about-list">
-    <li><strong>Tech Lead</strong> &amp; <strong>Architect</strong>, 20+ years</li>
-    <li><strong>Spring Boot</strong> ecosystem expert</li>
-    <li>AsyncAPI <strong>TSC Member</strong> and <strong>Ambassador</strong></li>
-    <li>Maintainer of <strong>ZenWave360</strong></li>
-  </ul>
-</div>
-
-<!-- Why me: ZDL in production since 2023, ZFL this year. Arcadia Editions: why I built it. -->
-
----
-layout: default
-title: 'Arcadia Editions @ GitHub'
----
-
-<p style="position:absolute;right:24px;bottom:12px;font-size:20px;color:#6b7785;margin:0">github.com/arcadia-editions</p>
-
-<div style="margin:-22px -55px 0">
-<Shot src="/arcadia-editions-github-screenshot.png" todo="Screenshot: Arcadia Editions GitHub org main page" h="405px" />
-</div>
-
-
----
-layout: default
-title: 'Arcadia Editions in numbers'
----
-
-<p class="hw-lead">I built Arcadia Editions using <b>only the models as specs</b> for the agents</p>
-
-<div class="hw-grid">
-<div>
-<table class="ms">
-<thead><tr><th></th><th>LOC</th><th>NCLOC</th><th>Tokens (est.)</th></tr></thead>
-<tbody>
-<tr class="zfl"><td>place-order-flow.zfl</td><td>346</td><td>178</td><td>~3.5k</td></tr>
-<tr><td>orders-checkout.zdl</td><td>184</td><td>149</td><td>~1.5k</td></tr>
-<tr><td>catalog-inventory.zdl</td><td>263</td><td>193</td><td>~1.9k</td></tr>
-<tr><td>catalog-products.zdl</td><td>107</td><td>90</td><td>~0.7k</td></tr>
-<tr><td>payments-processing.zdl</td><td>252</td><td>174</td><td>~2.2k</td></tr>
-<tr><td>fulfillment-shipping.zdl</td><td>157</td><td>117</td><td>~1.2k</td></tr>
-<tr><td>notifications-consumer.zdl</td><td>145</td><td>116</td><td>~1.1k</td></tr>
-</tbody>
-<tfoot><tr><td>Total</td><td>1,454</td><td>1,017</td><td>~14k</td></tr></tfoot>
-</table>
-</div>
-<div>
-
-<div class="tree">
-  <div class="tn model">ZFL + ZDL</div>
-  <div class="kids">
-    <div class="row">
-      <div class="tn impl"><ph-cube-bold />Modular monolith</div>
-      <div class="kids">
-        <div class="tn impl"><ph-coffee-bold />Spring Boot · Java</div>
-        <div class="tn impl"><ph-code-bold />Spring Boot · Kotlin</div>
-        <div class="tn impl"><ph-atom-bold />Quarkus</div>
-      </div>
-    </div>
-    <div class="row">
-      <div class="tn impl"><ph-circles-four-bold />Microservices</div>
-      <div class="kids">
-        <div class="tn svc"><ph-hexagon-bold />orders-checkout</div>
-        <div class="tn svc"><ph-hexagon-bold />catalog-inventory</div>
-        <div class="tn svc"><ph-hexagon-bold />payments-processing</div>
-        <div class="tn svc"><ph-hexagon-bold />fulfillment-shipping</div>
-        <div class="tn svc"><ph-hexagon-bold />notifications-consumer</div>
-      </div>
-    </div>
-  </div>
-</div>
-
-</div>
-</div>
-
-<div class="ctx">
-  <div class="ctx-lbls top"><span class="l-sys">▼ whole system ~14k</span></div>
-  <div class="ctx-bar">
-    <div class="ctx-smart" style="width:10%"></div>
-    <div class="ctx-sys" style="width:1.4%"></div>
-  </div>
-  <div class="ctx-lbls">
-    <span class="l-smart" style="left:10%">▲ smart zone ~100k</span>
-    <span class="l-all">Opus 5.5 context · 1M ▲</span>
-  </div>
-</div>
-
-<!-- One module = ZFL + its ZDL ≈ 5–7k tokens: an agent working on one module loads even less. Not theory: I tried it. Same models (ZFL + ZDL) as the only spec. Java and Kotlin monoliths and the microservices are done; Quarkus is experimental. Counted from the repos (git ls-files, 2026-11-30): models = arcadia-editions-modulith-api ZDLs + place-order-flow.zfl; NCLOC = non-blank, non-comment lines; tokens = chars/4; classes = .java files per module (src/main, src/test), excluding package-info and shared config. -->
-
-<style>
-.hw-lead { font-size: 22px !important; color: #31394d; margin: -14px 0 10px !important; }
-.hw-grid { display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: center; margin: 16px -40px 0 -30px; }
-.tree, .tree .row { display: flex; align-items: center; }
-.tree .kids { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin-left: 12px; padding-left: 12px; }
-.tree .kids > * { position: relative; }
-.tree .kids > *::before { content: ""; position: absolute; left: -12px; top: 50%; width: 12px; border-top: 2px solid #31394d; }
-.tree .kids > *::after { content: ""; position: absolute; left: -12px; top: -3px; bottom: -3px; border-left: 2px solid #31394d; }
-.tree .kids > *:first-child::after { top: 50%; }
-.tree .kids > *:last-child::after { bottom: 50%; }
-.tree .kids > *:only-child::after { display: none; }
-.tree .tn { position: relative; display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; border-radius: 8px; padding: 4px 9px; font-size: 12px; font-weight: 600; border: 1.5px solid; }
-.tree .row > .tn::after, .tree > .tn::after { content: ""; position: absolute; right: -13.5px; top: 50%; width: 12px; border-top: 2px solid #31394d; }
-.tree .tn svg { display: block; width: 14px; height: 14px; flex: none; margin: 0 !important; }
-.tree .model { background: #f7a81b; border-color: #d98f0a; color: #31394d; font-size: 14px; }
-.tree .impl { background: #00abc5; border-color: #008ba1; color: #fff; }
-.tree .wip { background: #e2e8f0; border-color: #9aa5b1; color: #6b7785; }
-.tree .svc { background: #e6f7fa; border-color: #00abc5; color: #31394d; font-size: 11px; font-weight: 500; padding: 3px 8px; }
-.tree .svc svg { width: 12px; height: 12px; }
-.hw-grid h3 { font-size: 17px !important; margin: 0 0 4px !important; color: #31394d; }
-.hw-grid .mermaid, .hw-grid svg { margin: 0 auto 8px; }
-.ms { width: 88%; margin: 0 auto; border-collapse: collapse; font-size: 14px; }
-.ms th, .ms td { padding: 3px 8px !important; border-bottom: 1px solid #e2e8f0; text-align: right; white-space: nowrap; }
-.ms th:first-child, .ms td:first-child { text-align: left; }
-.ms thead th { color: #6b7785; font-weight: 700; }
-.ms tr.zfl td:first-child { color: #d98f0a; font-weight: 700; }
-.ms tbody td:first-child { color: #008ba1; }
-.ms tfoot td { font-weight: 700; border-top: 2px solid #31394d; border-bottom: none; color: #31394d !important; }
-.ms-note { font-size: 13px !important; margin-top: 10px !important; color: #31394d; text-align: center; }
-.ctx { margin: 36px 0 0 -10px; }
-.ctx-bar { position: relative; height: 24px; background: #e2e8f0; border-radius: 5px; overflow: hidden; }
-.ctx-smart { position: absolute; left: 0; top: 0; height: 100%; background: #b5e3cc; border-right: 2px solid #3fb27f; }
-.ctx-sys { position: absolute; left: 0; top: 0; height: 100%; background: #f7a81b; min-width: 4px; }
-.ctx-lbls { position: relative; height: 20px; margin-top: 4px; font-size: 13px; font-weight: 700; }
-.ctx-lbls span { position: absolute; top: 0; white-space: nowrap; }
-.l-sys { left: 0; color: #d98f0a; }
-.l-smart { transform: translateX(-6px); color: #3fb27f; }
-.ctx-lbls.top { margin: 0 0 3px; }
-.l-all { right: 0; color: #6b7785; }
-</style>
-
----
-layout: default
-title: 'Too many balls in the air'
-hide: true
----
-
-<div style="margin:-34px -55px -38px;height:457px;box-sizing:border-box;padding:10px;display:flex;align-items:center;justify-content:center">
-<Shot src="/too-many-balls.png" todo="Too many balls in the air" h="437px" />
-</div>
-
-<!--
-This year I wasn't researching SDD. I was building a language to digitize Event Storming, a fictional company to test governance, a platform to visualize it all.
-Migrating to Java + IntelliJ Platform, running in VS Code and the browser. All with agents.
-Saturdays integrating and releasing libraries in order, one after another. I hit the ceiling.
--->
-
----
-layout: default
-title: 'Arcadia Editions in Miro'
----
-
-<div style="margin:20px -55px 10px">
-<Shot src="/003-event-storming-arcadia-editions.jpg" todo="First Miro Event Storming" />
-</div>
-
----
-layout: default
-title: 'ZFL: Building Blocks'
----
-
-```zfl
-// policy: when <event> do <command>, and the events it emits
-when OrderCreated do authorizePayment {
-    emits PaymentAuthorized
-    emits PaymentDeclined
-    emits PaymentFailed
-}
-```
-
----
-layout: default
-title: 'ZFL: Building Blocks'
----
-
-```zfl
-// sync calls: call + response
-when StartOrderCheckout do startOrderCheckout {
-    call reserveStock
-    on StockReservedResult emits OrderCreated
-    on StockUnavailableResult emits StockUnavailable
-}
-
-do reserveStock {
-    response StockReservedResult
-    response StockUnavailableResult
-}
-```
 
 ---
 layout: default
@@ -481,6 +320,17 @@ when OrderCreated do authorizePayment {
     emits PaymentFailed
 }
 ```
+
+---
+layout: default
+title: 'ZFL in VS Code: write it, see it'
+---
+
+<div style="margin:-34px -55px -38px;height:457px;box-sizing:border-box;padding:10px;display:flex;align-items:center;justify-content:center">
+<Shot src="/event-storming-zfl-eventflow-and-systems.webp" todo="ZFL editor + event flow + systems in VS Code" h="437px" />
+</div>
+
+<!-- Write the ZFL in the editor, get the projections live: event flow, systems, sequence diagrams. Same information as the wall, but parseable. -->
 
 ---
 layout: default
@@ -543,46 +393,14 @@ title: 'Zoom in'
 
 ---
 layout: default
-title: 'From ZFL: what we have to build'
----
-
-<div style="margin:-34px -55px -38px;height:457px;box-sizing:border-box;padding:10px;display:flex;align-items:center;justify-content:center">
-<Shot src="/zfl-systems.png" todo="ZFL Systems" h="437px" />
-</div>
-
-<!-- Same Systems projection, different question: from one ZFL we know which systems to build, and which commands and events each one implements. -->
-
----
-layout: default
-title: 'One business flow: many bounded contexts'
----
-
-<div style="display:flex;justify-content:center">
-
-```mermaid {scale: 0.70}
-%%{init: {"layout": "dagre", "flowchart": {"rankSpacing": 200, "wrappingWidth": 600}}}%%
-flowchart LR
-  ZFL("<span style='display:inline-flex;align-items:center;white-space:nowrap'><img src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzEzOTRkIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PGNpcmNsZSBjeD0iNSIgY3k9IjYiIHI9IjIuNSIvPjxjaXJjbGUgY3g9IjUiIGN5PSIxOCIgcj0iMi41Ii8+PGNpcmNsZSBjeD0iMTkiIGN5PSIxMiIgcj0iMi41Ii8+PHBhdGggZD0iTTcuNSA2aDRhMyAzIDAgMCAxIDMgM3YwTTcuNSAxOGg0YTMgMyAwIDAgMCAzLTN2ME0xNC41IDEySDE2LjUiLz48L3N2Zz4K' style='display:inline-block;width:24px;height:24px;max-width:24px;flex:none;vertical-align:middle;margin-right:10px'/>place-order-flow.zfl</span>"):::flow
-  ZFL --> A("<span style='display:inline-flex;align-items:center;white-space:nowrap'><img src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTEyIDIgMyA3djEwbDkgNSA5LTVWN3oiLz48cGF0aCBkPSJNMyA3bDkgNSA5LTVNMTIgMTJ2MTAiLz48L3N2Zz4K' style='display:inline-block;width:22px;height:22px;max-width:22px;flex:none;vertical-align:middle;margin-right:10px'/>orders-checkout.zdl</span>"):::ctx
-  ZFL --> B("<span style='display:inline-flex;align-items:center;white-space:nowrap'><img src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTEyIDIgMyA3djEwbDkgNSA5LTVWN3oiLz48cGF0aCBkPSJNMyA3bDkgNSA5LTVNMTIgMTJ2MTAiLz48L3N2Zz4K' style='display:inline-block;width:22px;height:22px;max-width:22px;flex:none;vertical-align:middle;margin-right:10px'/>catalog-inventory.zdl</span>"):::ctx
-  ZFL --> C("<span style='display:inline-flex;align-items:center;white-space:nowrap'><img src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTEyIDIgMyA3djEwbDkgNSA5LTVWN3oiLz48cGF0aCBkPSJNMyA3bDkgNSA5LTVNMTIgMTJ2MTAiLz48L3N2Zz4K' style='display:inline-block;width:22px;height:22px;max-width:22px;flex:none;vertical-align:middle;margin-right:10px'/>payments-processing.zdl</span>"):::ctx
-  ZFL --> D("<span style='display:inline-flex;align-items:center;white-space:nowrap'><img src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTEyIDIgMyA3djEwbDkgNSA5LTVWN3oiLz48cGF0aCBkPSJNMyA3bDkgNSA5LTVNMTIgMTJ2MTAiLz48L3N2Zz4K' style='display:inline-block;width:22px;height:22px;max-width:22px;flex:none;vertical-align:middle;margin-right:10px'/>fulfillment-shipping.zdl</span>"):::ctx
-  ZFL --> E("<span style='display:inline-flex;align-items:center;white-space:nowrap'><img src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTEyIDIgMyA3djEwbDkgNSA5LTVWN3oiLz48cGF0aCBkPSJNMyA3bDkgNSA5LTVNMTIgMTJ2MTAiLz48L3N2Zz4K' style='display:inline-block;width:22px;height:22px;max-width:22px;flex:none;vertical-align:middle;margin-right:10px'/>notifications-consumer.zdl</span>"):::ctx
-  classDef flow fill:#f7a81b,stroke:#d98f0a,color:#31394d,rx:14,ry:14,font-size:20px
-  classDef ctx fill:#00abc5,stroke:#008ba1,color:#fff,rx:14,ry:14,font-size:18px
-  linkStyle default stroke:#31394d,stroke-width:2px
-```
-
-</div>
-
----
-layout: default
 title: 'ZDL: Design Level Event Storming as Code'
 ---
 
 <div style="margin:-32px -55px -38px">
 <Shot src="/EventStorming-ZDL-Mapping.png" todo="2023 image: Event Storming design level mapped to ZDL" h="455px" />
 </div>
+
+<!-- ZDL: Design Level as code. Built 2023, in production projects for 4 years. Gave me the experience building DSLs, parsers and IDE editors (highlighting, autocomplete, preview). -->
 
 ---
 layout: default
@@ -699,16 +517,6 @@ title: 'Connected Graph'
 
 ---
 layout: default
-title: 'Connected Graph: the parser'
-hide: true
----
-
-<div style="margin:-34px -55px -38px;height:457px;box-sizing:border-box;padding:10px 0;display:flex;align-items:center;justify-content:center">
-<Shot src="/zenwave-architecture-github.png" todo="Screenshot: deterministic parser library (architecture repo on GitHub)" h="437px" />
-</div>
-
----
-layout: default
 title: 'LLMs reason on the graph too'
 ---
 
@@ -722,112 +530,203 @@ Stock is released <span style="color:#6b7785">(compensates reserveStock)</span> 
 
 <!-- Option 1. No parser: the agent follows the links. Click by click: authorize → declined → releaseStock → StockReleased/cancelOrder → OrderCancelled. -->
 
+---
+layout: section
+title: ''
+---
+
+<h1 style="font-size:64px !important;text-align:center">How do I know it works?</h1>
+
+<!-- Leave the question open for a moment. Answer: I built a fictional company with them. -->
+
+---
+layout: cover
+title: 'Arcadia Editions'
+---
+
+<Shot src="/arcadia-editions-logo.png" todo="Arcadia Editions logo (centered)"" />
 
 ---
 layout: default
-title: 'Connected graph · agents'
-hide: true
+title: 'Arcadia Editions @ GitHub'
 ---
 
-# LLMs reason on the graph too
+<p style="position:absolute;right:24px;bottom:12px;font-size:20px;color:#6b7785;margin:0">github.com/arcadia-editions</p>
 
-No library needed: agents read ZFL + ZDLs and follow the links.
+<div style="margin:-22px -55px 0">
+<Shot src="/arcadia-editions-github-screenshot.png" todo="Screenshot: Arcadia Editions GitHub org main page" h="405px" />
+</div>
 
 ---
 layout: default
-title: 'What is formal verification?'
-hide: true
+title: 'Arcadia Editions in numbers'
 ---
 
-<div class="fv">
-  <div class="fv-col tests">
-    <small>Tests</small>
-    <b>Check the cases you thought of</b>
-    <span>A few paths, chosen by a human</span>
-  </div>
-  <div v-click="1" class="fv-col proof">
-    <small>Formal verification</small>
-    <b>Check every possible state</b>
-    <span>All interleavings, all orderings, all failures</span>
+<p class="hw-lead">I built Arcadia Editions using <b>only the models as specs</b> for the agents</p>
+
+<div class="hw-grid">
+<div>
+<table class="ms">
+<thead><tr><th></th><th>LOC</th><th>NCLOC</th><th>Tokens (est.)</th></tr></thead>
+<tbody>
+<tr class="zfl"><td>place-order-flow.zfl</td><td>346</td><td>178</td><td>~3.5k</td></tr>
+<tr><td>orders-checkout.zdl</td><td>184</td><td>149</td><td>~1.5k</td></tr>
+<tr><td>catalog-inventory.zdl</td><td>263</td><td>193</td><td>~1.9k</td></tr>
+<tr><td>catalog-products.zdl</td><td>107</td><td>90</td><td>~0.7k</td></tr>
+<tr><td>payments-processing.zdl</td><td>252</td><td>174</td><td>~2.2k</td></tr>
+<tr><td>fulfillment-shipping.zdl</td><td>157</td><td>117</td><td>~1.2k</td></tr>
+<tr><td>notifications-consumer.zdl</td><td>145</td><td>116</td><td>~1.1k</td></tr>
+</tbody>
+<tfoot><tr><td>Total</td><td>1,454</td><td>1,017</td><td>~14k</td></tr></tfoot>
+</table>
+</div>
+<div>
+
+<div class="tree">
+  <div class="tn model">ZFL + ZDL</div>
+  <div class="kids">
+    <div class="row">
+      <div class="tn impl"><ph-cube-bold />Modular monolith</div>
+      <div class="kids">
+        <div class="tn impl"><ph-coffee-bold />Spring Boot · Java</div>
+        <div class="tn impl"><ph-code-bold />Spring Boot · Kotlin</div>
+        <div class="tn impl"><ph-atom-bold />Quarkus</div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="tn impl"><ph-circles-four-bold />Microservices</div>
+      <div class="kids">
+        <div class="tn svc"><ph-hexagon-bold />orders-checkout</div>
+        <div class="tn svc"><ph-hexagon-bold />catalog-inventory</div>
+        <div class="tn svc"><ph-hexagon-bold />payments-processing</div>
+        <div class="tn svc"><ph-hexagon-bold />fulfillment-shipping</div>
+        <div class="tn svc"><ph-hexagon-bold />notifications-consumer</div>
+      </div>
+    </div>
   </div>
 </div>
 
-<div v-click="2" class="fv-props">
-  <p><b>Safety</b> · something bad never happens <em>"never ship an unpaid order"</em></p>
-  <p><b>Liveness</b> · something good eventually happens <em>"a declined payment always releases the stock"</em></p>
+</div>
 </div>
 
-<!-- Define it before using it. Tests sample the behaviour; formal verification (model checking) explores every reachable state of a model and checks properties. Two kinds of property: safety and liveness. Reference tool: TLA+. -->
+<div class="ctx">
+  <div class="ctx-lbls top"><span class="l-sys">▼ whole system ~14k</span></div>
+  <div class="ctx-bar">
+    <div class="ctx-smart" style="width:10%"></div>
+    <div class="ctx-sys" style="width:1.4%"></div>
+  </div>
+  <div class="ctx-lbls">
+    <span class="l-smart" style="left:10%">▲ smart zone ~100k</span>
+    <span class="l-all">Opus 5.5 context · 1M ▲</span>
+  </div>
+</div>
+
+<!-- One module = ZFL + its ZDL ≈ 5–7k tokens: an agent working on one module loads even less. Not theory: I tried it. Same models (ZFL + ZDL) as the only spec. Java and Kotlin monoliths and the microservices are done; Quarkus is experimental. Counted from the repos (git ls-files, 2026-11-30): models = arcadia-editions-modulith-api ZDLs + place-order-flow.zfl; NCLOC = non-blank, non-comment lines; tokens = chars/4; classes = .java files per module (src/main, src/test), excluding package-info and shared config. -->
 
 <style>
-.fv { display: flex; gap: 28px; justify-content: center; margin-top: 6px; }
-.fv-col { display: flex; flex-direction: column; gap: 6px; width: 380px; padding: 14px 20px; background: #fff; box-shadow: 0 4px 14px rgba(49,57,77,.18); }
-.fv-col.tests { border-left: 6px solid #9aa5b1; }
-.fv-col.proof { border-left: 6px solid #f7a81b; }
-.fv-col small { font-size: 15px; color: #6b7785; text-transform: uppercase; letter-spacing: .05em; }
-.fv-col b { font-size: 28px; line-height: 1.2; color: #31394d; }
-.fv-col span { font-size: 18px; color: #31394d; }
-.fv-props { margin-top: 30px; }
-.fv-props p { margin: 0.4em 0 !important; font-size: 22px; color: #31394d; }
-.fv-props em { color: #6b7785; }
+.hw-lead { font-size: 22px !important; color: #31394d; margin: -14px 0 10px !important; }
+.hw-grid { display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: center; margin: 16px -40px 0 -30px; }
+.tree, .tree .row { display: flex; align-items: center; }
+.tree .kids { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin-left: 12px; padding-left: 12px; }
+.tree .kids > * { position: relative; }
+.tree .kids > *::before { content: ""; position: absolute; left: -12px; top: 50%; width: 12px; border-top: 2px solid #31394d; }
+.tree .kids > *::after { content: ""; position: absolute; left: -12px; top: -3px; bottom: -3px; border-left: 2px solid #31394d; }
+.tree .kids > *:first-child::after { top: 50%; }
+.tree .kids > *:last-child::after { bottom: 50%; }
+.tree .kids > *:only-child::after { display: none; }
+.tree .tn { position: relative; display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; border-radius: 8px; padding: 4px 9px; font-size: 12px; font-weight: 600; border: 1.5px solid; }
+.tree .row > .tn::after, .tree > .tn::after { content: ""; position: absolute; right: -13.5px; top: 50%; width: 12px; border-top: 2px solid #31394d; }
+.tree .tn svg { display: block; width: 14px; height: 14px; flex: none; margin: 0 !important; }
+.tree .model { background: #f7a81b; border-color: #d98f0a; color: #31394d; font-size: 14px; }
+.tree .impl { background: #00abc5; border-color: #008ba1; color: #fff; }
+.tree .wip { background: #e2e8f0; border-color: #9aa5b1; color: #6b7785; }
+.tree .svc { background: #e6f7fa; border-color: #00abc5; color: #31394d; font-size: 11px; font-weight: 500; padding: 3px 8px; }
+.tree .svc svg { width: 12px; height: 12px; }
+.hw-grid h3 { font-size: 17px !important; margin: 0 0 4px !important; color: #31394d; }
+.hw-grid .mermaid, .hw-grid svg { margin: 0 auto 8px; }
+.ms { width: 88%; margin: 0 auto; border-collapse: collapse; font-size: 14px; }
+.ms th, .ms td { padding: 3px 8px !important; border-bottom: 1px solid #e2e8f0; text-align: right; white-space: nowrap; }
+.ms th:first-child, .ms td:first-child { text-align: left; }
+.ms thead th { color: #6b7785; font-weight: 700; }
+.ms tr.zfl td:first-child { color: #d98f0a; font-weight: 700; }
+.ms tbody td:first-child { color: #008ba1; }
+.ms tfoot td { font-weight: 700; border-top: 2px solid #31394d; border-bottom: none; color: #31394d !important; }
+.ms-note { font-size: 13px !important; margin-top: 10px !important; color: #31394d; text-align: center; }
+.ctx { margin: 36px 0 0 -10px; }
+.ctx-bar { position: relative; height: 24px; background: #e2e8f0; border-radius: 5px; overflow: hidden; }
+.ctx-smart { position: absolute; left: 0; top: 0; height: 100%; background: #b5e3cc; border-right: 2px solid #3fb27f; }
+.ctx-sys { position: absolute; left: 0; top: 0; height: 100%; background: #f7a81b; min-width: 4px; }
+.ctx-lbls { position: relative; height: 20px; margin-top: 4px; font-size: 13px; font-weight: 700; }
+.ctx-lbls span { position: absolute; top: 0; white-space: nowrap; }
+.l-sys { left: 0; color: #d98f0a; }
+.l-smart { transform: translateX(-6px); color: #3fb27f; }
+.ctx-lbls.top { margin: 0 0 3px; }
+.l-all { right: 0; color: #6b7785; }
 </style>
 
 ---
 layout: default
-title: 'Why formal verification?'
-hide: true
+title: 'What the agents did with the models'
 ---
 
-<div class="why">
-  <p class="why-lead">In an event-driven flow, the bugs live <span class="hl">between</span> services</p>
-  <ul class="why-list">
-    <li v-click="1">Race conditions between events</li>
-    <li v-click="2">Lost or missing compensations</li>
-    <li v-click="3">Stuck states: orders that never finish</li>
-  </ul>
-  <p v-click="4" class="why-end">Tests rarely find them. Exploring every state does.</p>
+<div class="lg">
+  <div class="lg-card" v-click><b>291</b><span>tasks on 8 boards</span></div>
+  <div class="lg-card" v-click><b>84%</b><span>point at model lines</span></div>
+  <div class="lg-card" v-click><b>1 line</b><span>median task description</span></div>
+  <div class="lg-card" v-click><b>18</b><span>proposals back to the model, 10 changed it</span></div>
+  <div class="lg-card hl" v-click><b>0</b><span>of them found by a human</span></div>
+  <div class="lg-card" v-click><b>60%</b><span>of 63 slices pass review first time</span></div>
 </div>
 
-<!-- DRAFT, content to review. Why, not how: the hard bugs in event-driven flows are in the interleavings between services, not inside one service. Tests sample a few paths; model checking explores all of them. -->
+<p v-click class="lg-foot">Kotlin, Java and Quarkus moduliths · orders and payments microservices · same models</p>
+
+<!-- From the agents' ledgers, committed in each repo (.zenwave/handoff/<flow>/: log, prompts, reports). Field notes, n=1, not a benchmark. A one-line task works because the task points at model lines: the spec is the model, not the task. Every gap was found by an agent (implementer, reviewer or test) and came back as a proposal. -->
 
 <style>
-.why-lead { margin: 0 0 18px !important; font-size: 32px !important; font-weight: 700; color: #31394d; }
-.why-lead .hl { color: #f7a81b; }
-.why-list { list-style: none; margin: 0; padding: 0; }
-.why-list li { font-size: 28px !important; font-weight: 600; margin: 0.4em 0 0 1em !important; color: #31394d; }
-.why-list li::before { content: "⚠"; margin-right: 0.5em; color: #f7a81b; }
-.why-end { margin-top: 26px !important; font-size: 28px !important; font-weight: 700; color: #00abc5; }
+.lg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 4px; }
+.lg-card { padding: 14px 18px; background: #fff; box-shadow: 0 4px 14px rgba(49,57,77,.18); border-top: 6px solid #00abc5; border-radius: 6px; }
+.lg-card b { display: block; font-size: 44px; line-height: 1.1; color: #31394d; }
+.lg-card span { font-size: 18px; color: #6b7785; }
+.lg-card.hl { border-top-color: #f7a81b; }
+.lg-card.hl b { color: #d98f0a; }
+.lg-foot { margin-top: 22px !important; text-align: center; font-size: 18px; color: #6b7785; }
 </style>
 
 ---
 layout: default
-title: 'Towards formal verification'
-hide: true
+title: 'Gaps come back to the model'
 ---
 
-# Towards formal verification?
-
-<div style="height:300px;display:flex;align-items:center;justify-content:center">
-  <ul class="tbd">
-    <li v-click>ZFL links the state machines of each ZDL into one flow</li>
-    <li v-click>Every action has its compensation</li>
-    <li v-click>Each ZDL state machine is valid by itself</li>
-    <li v-click>With discipline → verifiable business flows</li>
-  </ul>
+<div class="tl">
+  <div class="tl-step">
+    <small>Sep</small><b>Kotlin, one agent</b><span>no orchestration · gap report: 12 model gaps</span>
+  </div>
+  <div class="tl-step">
+    <small>Oct</small><b>Java, Spec Kit</b><span>90 tasks in Markdown</span>
+  </div>
+  <div class="tl-step mark">
+    <small>Nov 12</small><b>baseline-1</b><span>50 tasks · zenwave-sdd skills + orchestrator</span>
+  </div>
+  <div class="tl-step mark">
+    <small>Nov 17</small><b>baseline-3</b><span>37 tasks · ZFL +114/−34 · ZDLs +225/−15</span>
+  </div>
+  <div class="tl-step mark">
+    <small>Nov 18</small><b>baseline-4</b><span>1 task · the last two proposals</span>
+  </div>
 </div>
 
-<!-- Pointer only, not a promise. Building blocks are in ZFL; needs discipline. Orange = not green yet, not red: still to be proven. -->
+<p v-click class="tl-verdict">Gaps are not fixed in the code. They go back to the spec, and the spec is re-approved.</p>
+
+<!-- Git tags on the modulith API repo: baseline/place-order-flow-1..4. Each iteration was triggered by proposals the agents raised; the model changed, was approved again (HITL gate), and the AFK loop resumed. The first Kotlin run (Sep) was a single agent with no harness; that it was one single session is inferred. -->
 
 <style>
-.tbd { list-style: none; margin: 0; padding: 0; text-align: left; }
-.tbd li { display: flex; align-items: center; gap: 0.6em; font-size: 30px !important; font-weight: 700; line-height: 1.2 !important; margin: 0.35em 0 !important; color: #31394d; }
-/* orange checkbox: checks we need to pass; not green yet, not red either */
-.tbd li::before {
-  content: "✓"; flex: none; width: 1.3em; height: 1.3em; box-sizing: border-box;
-  border: 0.12em solid #f7a81b; border-radius: 0.2em;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 0.85em; font-weight: 900; line-height: 1; color: #f7a81b;
-}
+.tl { display: flex; gap: 10px; align-items: stretch; margin-top: 16px; }
+.tl-step { flex: 1; display: flex; flex-direction: column; gap: 4px; padding: 12px 12px; background: #fff; box-shadow: 0 4px 14px rgba(49,57,77,.18); border-top: 6px solid #9aa5b1; border-radius: 6px; }
+.tl-step.mark { border-top-color: #00abc5; }
+.tl-step small { font-size: 14px; color: #6b7785; text-transform: uppercase; letter-spacing: .05em; }
+.tl-step b { font-size: 20px; color: #31394d; }
+.tl-step span { font-size: 15px; color: #31394d; }
+.tl-verdict { margin-top: 34px !important; font-size: 26px; font-weight: 700; text-align: center; color: #31394d; }
 </style>
 
 ---
@@ -838,103 +737,6 @@ title: 'Formal Verification'
 <h1 style="font-size:64px !important;text-align:center">Formal Verification</h1>
 
 <!-- Pillar 2: proving the design is correct. Experiments with the models and TLA+. -->
-
----
-layout: default
-title: 'What is formal verification?'
-hide: true
----
-
-<div class="fv">
-  <div class="fv-col tests">
-    <small>Tests</small>
-    <b>Check the cases you thought of</b>
-    <span>A few paths, chosen by a human</span>
-  </div>
-  <div v-click="1" class="fv-col proof">
-    <small>Formal verification</small>
-    <b>Check every possible state</b>
-    <span>All interleavings, all orderings, all failures</span>
-  </div>
-</div>
-
-<div v-click="2" class="fv-props">
-  <p><b>Safety</b> · something bad never happens <em>"never ship an unpaid order"</em></p>
-  <p><b>Liveness</b> · something good eventually happens <em>"a declined payment always releases the stock"</em></p>
-</div>
-
-<!-- Define it before using it. Tests sample the behaviour; formal verification (model checking) explores every reachable state of a model and checks properties. Two kinds of property: safety and liveness. Reference tool: TLA+. -->
-
-<style>
-.fv { display: flex; gap: 28px; justify-content: center; margin-top: 6px; }
-.fv-col { display: flex; flex-direction: column; gap: 6px; width: 380px; padding: 14px 20px; background: #fff; box-shadow: 0 4px 14px rgba(49,57,77,.18); }
-.fv-col.tests { border-left: 6px solid #9aa5b1; }
-.fv-col.proof { border-left: 6px solid #f7a81b; }
-.fv-col small { font-size: 15px; color: #6b7785; text-transform: uppercase; letter-spacing: .05em; }
-.fv-col b { font-size: 28px; line-height: 1.2; color: #31394d; }
-.fv-col span { font-size: 18px; color: #31394d; }
-.fv-props { margin-top: 30px; }
-.fv-props p { margin: 0.4em 0 !important; font-size: 22px; color: #31394d; }
-.fv-props em { color: #6b7785; }
-</style>
-
----
-layout: default
-title: 'Why formal verification?'
-hide: true
----
-
-<div class="why">
-  <p class="why-lead">In an event-driven flow, the bugs live <span class="hl">between</span> services</p>
-  <ul class="why-list">
-    <li v-click="1">Race conditions between events</li>
-    <li v-click="2">Lost or missing compensations</li>
-    <li v-click="3">Stuck states: orders that never finish</li>
-  </ul>
-  <p v-click="4" class="why-end">Tests rarely find them. Exploring every state does.</p>
-</div>
-
-<!-- DRAFT, content to review. Why, not how: the hard bugs in event-driven flows are in the interleavings between services, not inside one service. Tests sample a few paths; model checking explores all of them. -->
-
-<style>
-.why-lead { margin: 0 0 18px !important; font-size: 32px !important; font-weight: 700; color: #31394d; }
-.why-lead .hl { color: #f7a81b; }
-.why-list { list-style: none; margin: 0; padding: 0; }
-.why-list li { font-size: 28px !important; font-weight: 600; margin: 0.4em 0 0 1em !important; color: #31394d; }
-.why-list li::before { content: "⚠"; margin-right: 0.5em; color: #f7a81b; }
-.why-end { margin-top: 26px !important; font-size: 28px !important; font-weight: 700; color: #00abc5; }
-</style>
-
----
-layout: default
-title: 'Towards formal verification'
-hide: true
----
-
-# Towards formal verification?
-
-<div style="height:300px;display:flex;align-items:center;justify-content:center">
-  <ul class="tbd">
-    <li v-click>ZFL links the state machines of each ZDL into one flow</li>
-    <li v-click>Every action has its compensation</li>
-    <li v-click>Each ZDL state machine is valid by itself</li>
-    <li v-click>With discipline → verifiable business flows</li>
-  </ul>
-</div>
-
-<!-- Pointer only, not a promise. Building blocks are in ZFL; needs discipline. Orange = not green yet, not red: still to be proven. -->
-
-<style>
-.tbd { list-style: none; margin: 0; padding: 0; text-align: left; }
-.tbd li { display: flex; align-items: center; gap: 0.6em; font-size: 30px !important; font-weight: 700; line-height: 1.2 !important; margin: 0.35em 0 !important; color: #31394d; }
-/* orange checkbox: checks we need to pass; not green yet, not red either */
-.tbd li::before {
-  content: "✓"; flex: none; width: 1.3em; height: 1.3em; box-sizing: border-box;
-  border: 0.12em solid #f7a81b; border-radius: 0.2em;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 0.85em; font-weight: 900; line-height: 1; color: #f7a81b;
-}
-</style>
 
 ---
 layout: default
@@ -955,6 +757,27 @@ title: 'When correct pieces behave incorrectly'
   background: #fff; border-left: 6px solid #f7a81b; box-shadow: 0 4px 14px rgba(49,57,77,.18);
   font-size: 26px; font-weight: 700; color: #31394d; text-align: center;
 }
+</style>
+
+---
+layout: default
+title: 'What a formal specification describes'
+---
+
+<ul class="fspec">
+  <li><ph-circles-four-bold class="ic" />The <b>state</b> of the system and its possible initial states</li>
+  <li><ph-arrows-left-right-bold class="ic" />The <b>actions</b> that can change that state</li>
+  <li><ph-seal-check-bold class="ic" />The <b>properties</b> we want the system to satisfy</li>
+  <li><ph-warning-bold class="ic" />The <b>assumptions</b> under which the system operates</li>
+</ul>
+
+<!-- Properties: safety (something bad never happens) and liveness (something desired eventually happens). Model checking explores all reachable states of a finite model; on a violation it gives a counterexample: the sequence of actions that led to it. At design time, before code. Reference language: TLA+ (Lamport). -->
+
+<style>
+.fspec { list-style: none; margin: 20px 0 0; padding: 0; }
+.fspec li { font-size: 32px !important; line-height: 1.3 !important; margin: 0.55em 0 !important; color: #31394d; }
+.fspec li b { color: #d98f0a; }
+.fspec .ic { display: inline-block; width: 1.1em; height: 1.1em; margin-right: 0.5em; vertical-align: -0.2em; color: #f7a81b; }
 </style>
 
 ---
@@ -1026,147 +849,6 @@ NoLeak == (payment = "DECLINED")
 
 ---
 layout: default
-title: 'What a formal specification describes'
----
-
-<ul class="fspec">
-  <li><ph-circles-four-bold class="ic" />The <b>state</b> of the system and its possible initial states</li>
-  <li><ph-arrows-left-right-bold class="ic" />The <b>actions</b> that can change that state</li>
-  <li><ph-seal-check-bold class="ic" />The <b>properties</b> we want the system to satisfy</li>
-  <li><ph-warning-bold class="ic" />The <b>assumptions</b> under which the system operates</li>
-</ul>
-
-<!-- Properties: safety (something bad never happens) and liveness (something desired eventually happens). Model checking explores all reachable states of a finite model; on a violation it gives a counterexample: the sequence of actions that led to it. At design time, before code. Reference language: TLA+ (Lamport). -->
-
-<style>
-.fspec { list-style: none; margin: 20px 0 0; padding: 0; }
-.fspec li { font-size: 32px !important; line-height: 1.3 !important; margin: 0.55em 0 !important; color: #31394d; }
-.fspec li b { color: #d98f0a; }
-.fspec .ic { display: inline-block; width: 1.1em; height: 1.1em; margin-right: 0.5em; vertical-align: -0.2em; color: #f7a81b; }
-</style>
-
----
-layout: default
-title: "Don't we already have it in our domain models?"
-hide: true
----
-
-<table class="fv-map">
-  <thead><tr><th>ZFL</th><th>ZDL</th><th>What it tells us</th></tr></thead>
-  <tbody>
-    <tr><td></td><td><code>@lifecycle</code>, <code>@transition</code></td><td>Aggregate states and transitions</td></tr>
-    <tr><td><code>emits</code></td><td><code>withEvents</code></td><td>Possible outcomes of a command</td></tr>
-    <tr><td><code>when Event do command</code></td><td><code>@listener</code></td><td>Async interactions between contexts</td></tr>
-    <tr><td><code>call</code></td><td><code>@calls</code></td><td>Sync interactions</td></tr>
-    <tr><td><code>@time</code></td><td><code>@timer</code></td><td>Time-triggered actions</td></tr>
-    <tr><td><code>@compensates</code></td><td></td><td>Compensation relationships</td></tr>
-    <tr><td><code>@outcome</code>, <code>end</code></td><td></td><td>Declared outcomes of a business flow</td></tr>
-  </tbody>
-</table>
-
-<!-- First thought when learning TLA+: with DDD as code we already describe lifecycles, commands, events, transitions and interactions between BCs in a machine-readable language. Much of the structure of a state machine, distributed across aggregates and contexts. Open question: how much translates to a formal spec without inventing design decisions the modeller never made. -->
-
-<style>
-.fv-map { width: 100%; border-collapse: collapse; font-size: 20px; color: #31394d; }
-.fv-map th { text-align: left; padding: 6px 12px; border-bottom: 3px solid #31394d; }
-.fv-map th:nth-child(1) { color: #d98f0a; }
-.fv-map th:nth-child(2) { color: #00abc5; }
-.fv-map td { padding: 6px 12px; border-bottom: 1px solid #d6dbe1; }
-.fv-map code { font-size: 18px; }
-</style>
-
----
-layout: default
-title: 'One policy: from the models to TLA+'
-class: code-sm
-hide: true
----
-
-````md magic-move {lines: true}
-```zfl
-// ZFL: the policy, when StockReleased do cancelOrder
-@compensates(startOrderCheckout)
-when StockReleased do cancelOrder {
-    service OrdersCheckout.OrdersCheckoutService
-    emits OrderCancelled
-}
-```
-
-```zfl {2-3}
-// ZDL: who listens, and from which states
-@listener(zdl: CatalogInventoryZdl, event: StockReleased)
-@transition(from: [CREATED, CONFIRMED], to: CANCELLED)
-cancelOrder(CancelOrderInput) Order withEvents OrderCancelled
-```
-
-```tla
-\* TLA+: the same step as an action
-CancelOrder ==
-  /\ "StockReleased" \in pending
-  /\ IF order \in {"CREATED", "CONFIRMED"}
-     THEN /\ order' = "CANCELLED"
-          /\ Emit("StockReleased", {"OrderCancelled"})
-     ELSE /\ UNCHANGED order
-          /\ Emit("StockReleased", {})
-  /\ UNCHANGED <<reservation, payment>>
-```
-
-```tla {2-3}
-\* TLA+: what the models don't say
-\* the ELSE branch: what happens in an unexpected state?
-\* `pending`: how events are delivered, in which order
-NoHoldOnCancelledOrder ==
-  Quiescent => ~(order = "CANCELLED" /\ payment = "AUTHORIZED")
-```
-````
-
-<!-- Trigger, guard and target state come straight from the models. The ELSE branch, event delivery and the property itself do not: they come from prose or assumptions. -->
-
----
-layout: default
-title: 'ZFL Projections - Event Flow with System Lanes'
----
-
-<div style="margin:-34px -55px -38px;height:457px;box-sizing:border-box;padding:10px;display:flex;align-items:center;justify-content:center">
-<Shot src="/eventflow-lanes.png" todo="Event Flow with Lanes" h="437px" />
-</div>
-
----
-layout: two-columns
-title: 'ZFL → state machine per bounded context'
----
-
-::left::
-
-<h3 style="font-size:1.4em">Process level: transitions between systems</h3>
-
-```mermaid {scale: 0.7}
-sequenceDiagram
-    Customer->>Orders: startOrderCheckout
-    Orders->>Payments: authorizePayment
-    Payments-->>Orders: PaymentAuthorized
-    Orders->>Orders: confirmOrder
-```
-
-<p style="font-size:0.8em">Each system owns its state machine. Zoom in: <b>Orders</b></p>
-
-::right::
-
-<div style="border-left:2px solid #ccc;padding-left:24px;margin-left:24px">
-
-```mermaid {scale: 0.75}
-stateDiagram-v2
-    [*] --> CREATED : startOrderCheckout
-    CREATED --> CONFIRMED : confirmOrder
-    CREATED --> CANCELLED : cancelOrder
-    CONFIRMED --> CANCELLED : cancelOrder
-    CANCELLED --> [*]
-```
-
-</div>
-
----
-layout: default
 title: 'An experiment: model-checking Arcadia Editions'
 ---
 
@@ -1229,6 +911,184 @@ title: 'ZFL is not 100% of TLA+'
   background: #fff; border-left: 6px solid #f7a81b; box-shadow: 0 4px 14px rgba(49,57,77,.18);
   font-size: 26px; font-weight: 700; color: #31394d; text-align: center;
 }
+</style>
+
+---
+layout: two-columns
+title: 'Closer to TLA+: what the models gained'
+class: code-xs
+---
+
+::left::
+
+<b class="cl-h">ZFL · correlation, rules and invariants</b>
+
+```zfl
+flow PlaceOrderFlow {
+
+  view PlaceOrderView by Order.orderId {
+    Order
+    StockReservation[].orderId
+    Payment.orderId
+    Fulfillment.orderId
+  }
+
+  rules (PlaceOrderView) {
+    @invariant neverChargedAndCancelled
+      "An order is never both CANCELLED
+       and with a CAPTURED Payment"
+    @invariant noShipWithoutCapture
+      "A Fulfillment is READY_TO_SHIP
+       only if the Payment is CAPTURED"
+  }
+}
+```
+
+::right::
+
+<b class="cl-h">ZDL · final states and outcomes</b>
+
+```zfl
+rules (Order) {
+  @invariant cancelledIsFinal
+    "CANCELLED is terminal: no command
+     takes an Order out of it"
+  @invariant cancelledNeverConfirmed
+    "A late authorization is answered
+     with OrderConfirmationRejected"
+}
+
+@transition(from: [CREATED, CONFIRMED],
+            to: CANCELLED)
+cancelOrder(CancelOrderInput) Order
+  withEvents OrderCancelled
+```
+
+<!-- Language changes suggested by the formal verification run (Fable, Nov 15-16). Correlation: the view says which aggregates of different contexts belong to one instance of the flow (by orderId). Rules and invariants: natural language, but in structured blocks anchored to a concept, in both languages. Transitions document final states; @success/@failure (in a branch) declare each branch of a command and its events, including no-ops. -->
+
+<style>
+.cl-h { display: block; font-size: 17px; color: #31394d; margin-bottom: 6px; }
+</style>
+
+---
+layout: two-columns
+title: 'ZFL → state machine per bounded context'
+---
+
+::left::
+
+<h3 style="font-size:1.4em">Process level: transitions between systems</h3>
+
+```mermaid {scale: 0.7}
+sequenceDiagram
+    Customer->>Orders: startOrderCheckout
+    Orders->>Payments: authorizePayment
+    Payments-->>Orders: PaymentAuthorized
+    Orders->>Orders: confirmOrder
+```
+
+<p style="font-size:0.8em">Each system owns its state machine. Zoom in: <b>Orders</b></p>
+
+::right::
+
+<div style="border-left:2px solid #ccc;padding-left:24px;margin-left:24px">
+
+```mermaid {scale: 0.75}
+stateDiagram-v2
+    [*] --> CREATED : startOrderCheckout
+    CREATED --> CONFIRMED : confirmOrder
+    CREATED --> CANCELLED : cancelOrder
+    CONFIRMED --> CANCELLED : cancelOrder
+    CANCELLED --> [*]
+```
+
+</div>
+
+---
+layout: default
+title: 'A deterministic model checker, inside the parser'
+---
+
+<div class="ex">
+  <div class="ex-box in">ZFL + ZDLs</div>
+  <span class="ex-arr">→</span>
+  <div class="ex-box det"><small>deterministic</small><b>Flow explorer</b><span>every interleaving of deliveries, timers and calls · breadth first · stable ids</span></div>
+  <span class="ex-arr">→</span>
+  <div class="ex-col">
+    <div class="ex-box out">State graph <small>JSON</small></div>
+    <div class="ex-box out">Checks E1–E8 <small>shortest trace, anchored on source lines</small></div>
+  </div>
+  <span v-click="1" class="ex-arr">→</span>
+  <div v-click="1" class="ex-box llm"><small>LLM</small><b>Reasons on the graph</b><span>is this design right?</span></div>
+</div>
+
+<ul v-click="2" class="ex-checks">
+  <li>Stuck at rest, no end reached</li>
+  <li>More than one outcome reached</li>
+  <li>A member in a state the end does not expect</li>
+  <li>A command run outside its <code>from</code></li>
+  <li>Cycles with no way out · what no path reaches</li>
+</ul>
+
+<p v-click="3" class="ex-verdict">Graph first, deterministically. Then the LLM. TLC only when you need it.</p>
+
+<!-- New in dsl-kotlin 1.12 (experimental): an explicit-state explorer for one instance of a flow and its ZDLs. Runs in common Kotlin code: JVM and JavaScript. Exposed today as a command of the LSP server (Node); not yet in the VS Code extension. Every point the languages leave open is a named Semantics switch with a default. The LLM no longer has to simulate the state space: it reads the graph and the counterexamples. -->
+
+<style>
+.ex { display: flex; align-items: center; gap: 10px; margin-top: 0; }
+.ex-arr { font-size: 30px; color: #31394d; }
+.ex-col { display: flex; flex-direction: column; gap: 10px; }
+.ex-box { padding: 10px 12px; background: #fff; box-shadow: 0 4px 14px rgba(49,57,77,.18); border-left: 6px solid #31394d; border-radius: 6px; font-size: 16px; color: #31394d; }
+.ex-box b { display: block; font-size: 19px; }
+.ex-box small { display: block; font-size: 12px; color: #6b7785; text-transform: uppercase; letter-spacing: .05em; }
+.ex-box span { display: block; font-size: 13px; color: #6b7785; max-width: 210px; }
+.ex-box.in { border-left-color: #f7a81b; font-weight: 700; font-size: 18px; }
+.ex-box.det { border-left-color: #00abc5; }
+.ex-box.out { border-left-color: #00abc5; font-weight: 700; }
+.ex-box.out small { display: inline; text-transform: none; letter-spacing: 0; }
+.ex-box.llm { border-left-color: #9b6bd6; }
+.ex-checks { margin: 22px 0 0 20px; padding: 0; columns: 2; column-gap: 30px; }
+.ex-checks li { font-size: 17px !important; margin: 0.25em 0 !important; color: #31394d; }
+.ex-verdict { margin-top: 18px !important; font-size: 24px; font-weight: 700; text-align: center; color: #31394d; }
+</style>
+
+---
+layout: default
+title: 'One race, found three times'
+---
+
+<p class="rc-lead">A late payment authorization on an order that was already cancelled</p>
+
+<div class="rc">
+  <div class="rc-step" v-click>
+    <small>Nov 13 · Kotlin</small><b>A reviewer agent</b><span>proposal P-06 · <em>model wrong</em> → model fixed</span>
+  </div>
+  <div class="rc-step" v-click>
+    <small>Nov 15-16</small><b>Formal verification</b><span>found it again, independently · plus 19 static errors</span>
+  </div>
+  <div class="rc-step code" v-click>
+    <small>Dec 1 · Quarkus</small><b>An implementer</b><span>model already right · <em>code wrong</em> → a test that stays</span>
+  </div>
+</div>
+
+<div v-click class="rc-class">
+  <span><b>Model wrong</b> → change the model, new baseline</span>
+  <span><b>Code wrong</b> → a regression example tied to the concept</span>
+  <span><b>Model ambiguous</b> → a proposal</span>
+</div>
+
+<!-- The best story of the ledger. Same bug, three finders, two different causes. Every bug should leave something behind: a new example, a new invariant for verification, or an annotation in the model. The system learns and the Markdown does not grow. -->
+
+<style>
+.rc-lead { font-size: 24px !important; font-weight: 700; color: #31394d; margin: -8px 0 16px !important; text-align: center; }
+.rc { display: flex; gap: 16px; }
+.rc-step { flex: 1; display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; background: #fff; box-shadow: 0 4px 14px rgba(49,57,77,.18); border-top: 6px solid #f7a81b; border-radius: 6px; }
+.rc-step.code { border-top-color: #3fb27f; }
+.rc-step small { font-size: 14px; color: #6b7785; text-transform: uppercase; letter-spacing: .05em; }
+.rc-step b { font-size: 22px; color: #31394d; }
+.rc-step span { font-size: 16px; color: #31394d; }
+.rc-step em { color: #d98f0a; font-style: normal; font-weight: 700; }
+.rc-class { display: flex; flex-direction: column; gap: 6px; margin-top: 26px; font-size: 20px; color: #31394d; }
 </style>
 
 ---
@@ -1327,20 +1187,106 @@ title: 'Executable Verification Contract'
 
 ---
 layout: section
-title: ''
+title: 'Keeping entropy low'
 ---
 
-<h1 style="font-size:64px !important;text-align:center">Extra Ball</h1>
+<h1 style="font-size:64px !important;text-align:center">Keeping entropy low</h1>
 
-<!-- Extra Ball 1/5: deterministic code generation -->
+<!-- Pillar 4. It came out of the data. -->
 
 ---
-layout: section
-title: 'Deterministic Generation'
+layout: default
+title: 'The models were not alone'
 ---
 
-<h1 style="font-size:64px !important;text-align:center">Deterministic Generation</h1>
+<div class="na">
+<div class="na-col">
+  <b class="na-h">Java modulith · who wrote the lines</b>
+  <div class="na-bar">
+    <div class="g" style="width:65%">65% generator</div>
+    <div class="a" style="width:32%">32% agents</div>
+  </div>
+  <p class="na-p">55% of the generated files never touched</p>
+</div>
+<div class="na-col">
+  <b class="na-h">What the tasks were about</b>
+  <ul class="na-l">
+    <li><span>business logic bodies</span><b>~26%</b></li>
+    <li><span>flow tests</span><b>~27%</b></li>
+    <li><span>review fixes</span><b>~23%</b></li>
+    <li><span>mappers</span><b>~5%</b></li>
+  </ul>
+</div>
+</div>
 
+<p v-click class="na-verdict">The models are a complete <span class="f">functional</span> spec.<br/>The generator carried the <span class="t">technical</span> baseline: executable ADRs nobody wrote.</p>
+
+<!-- Honest correction of last month's claim. The agents built everything from the models, but on top of code generated from an archetype. The tasks were the last mile: what a deterministic generator cannot know because it reads structure, not meaning. reserveStock becomes a method, an endpoint and a test; what reserving stock means is the agent's job. Test data is not a task: it is produced before the board. -->
+
+<style>
+.na { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; margin-top: 0; }
+.na-col { padding: 14px 18px; background: #fff; box-shadow: 0 4px 14px rgba(49,57,77,.18); border-radius: 6px; }
+.na-h { display: block; font-size: 18px; color: #31394d; margin-bottom: 12px; }
+.na-bar { display: flex; height: 44px; border-radius: 6px; overflow: hidden; font-size: 15px; font-weight: 700; }
+.na-bar div { display: flex; align-items: center; justify-content: center; color: #fff; }
+.na-bar .g { background: #00abc5; } .na-bar .a { background: #9b6bd6; }
+.na-p { font-size: 17px !important; color: #6b7785; margin-top: 12px !important; }
+.na-l { list-style: none; margin: 0; padding: 0; }
+.na-l li { display: flex; justify-content: space-between; font-size: 18px !important; margin: 0.35em 0 !important; color: #31394d; border-bottom: 1px solid #e2e8f0; }
+.na-verdict { margin-top: 26px !important; font-size: 23px; font-weight: 700; text-align: center; color: #31394d; line-height: 1.4 !important; }
+.na-verdict .f { color: #00abc5; } .na-verdict .t { color: #9b6bd6; }
+</style>
+
+---
+layout: default
+title: 'Slop architecture'
+---
+
+<div class="sl">
+  <p class="sl-q" v-click>Agents don't write <s>slop code</s> anymore.</p>
+  <p class="sl-a" v-click>They write <span>slop architecture</span>.</p>
+  <ul class="sl-l">
+    <li v-click>They copy the patterns they find in the code, good or bad</li>
+    <li v-click>Six modules, six ways to publish an event</li>
+    <li v-click>Entropy grows with speed</li>
+  </ul>
+</div>
+
+<!-- What resonated in the community during these weeks: agent code quality is now good; architecture consistency is not. An agent imitates what it sees: one bad pattern becomes ten. Without discipline, the cheaper the code, the faster the entropy. -->
+
+<style>
+.sl { margin-top: 10px; }
+.sl-q { font-size: 40px !important; font-weight: 700; color: #6b7785; margin: 0 !important; }
+.sl-a { font-size: 46px !important; font-weight: 700; color: #31394d; margin: 6px 0 26px !important; }
+.sl-a span { color: #9b6bd6; }
+.sl-l { list-style: none; margin: 0; padding: 0; }
+.sl-l li { font-size: 26px !important; margin: 0.4em 0 !important; color: #31394d; }
+.sl-l li::before { content: "▸"; margin-right: 0.5em; color: #9b6bd6; }
+</style>
+
+---
+layout: default
+title: 'A deterministic generator is more than speed'
+---
+
+<ul class="ms2">
+  <li v-click><ph-scroll-bold class="ic" /><b>Executable ADRs</b>: decisions you don't write down and don't hope people follow</li>
+  <li v-click><ph-stack-bold class="ic" /><b>One way to do each thing</b>: the same pattern in every module, every time</li>
+  <li v-click><ph-arrows-clockwise-bold class="ic" /><b>Model and code in sync</b>: change the model, regenerate</li>
+  <li v-click><ph-eye-bold class="ic" /><b>Less to review</b>: generated and untouched needs no review</li>
+  <li v-click><ph-target-bold class="ic" /><b>Agents spend their budget on the last mile</b>, not on scaffolding</li>
+</ul>
+
+<p v-click class="ms2-foot">…and yes, it is also fast and costs no tokens.</p>
+
+<!-- Speed and tokens are the least of it. The generator fixed library choices, layers, module boundaries, transactional events between modules, test structure: none of it needed an ADR because the code already said it. -->
+
+<style>
+.ms2 { list-style: none; margin: 6px 0 0; padding: 0; }
+.ms2 li { font-size: 25px !important; margin: 0.5em 0 !important; color: #31394d; }
+.ms2 .ic { display: inline-block; width: 1.1em; height: 1.1em; margin-right: 0.5em; vertical-align: -0.2em; color: #9b6bd6; }
+.ms2-foot { margin-top: 20px !important; font-size: 20px; color: #6b7785; text-align: center; }
+</style>
 
 ---
 layout: default
@@ -1354,13 +1300,334 @@ title: 'Deterministic Generation'
 <!-- Flashback: ZenWave -->
 
 ---
+layout: two-columns
+title: 'Template sets: your own generator'
+---
+
+::left::
+
+<div class="bn old">
+<small>Before</small>
+
+- Java classes: extend the generator
+- Templates inside a JAR, on the classpath
+- Build and package to try a change
+- Needs a Java toolkit
+
+</div>
+
+::right::
+
+<div class="bn new" v-click>
+<small>Now</small>
+
+- Plain text files: a manifest, Handlebars templates, helpers in JavaScript
+- In any folder, a ZIP, or over HTTP
+- No compiling the generator
+- `zw` via JBang is all you install
+
+</div>
+
+<!-- ZenWave SDK 2.11 template sets, run by ZdlProjectPlugin: templates=<folder>#<section>. The helpers moved from Java to JavaScript run by an interpreter. Point the CLI at a folder or a URL and generate. -->
+
+<style>
+.bn { padding: 14px 20px; background: #fff; box-shadow: 0 4px 14px rgba(49,57,77,.18); border-top: 8px solid #9aa5b1; border-radius: 6px; min-height: 300px; }
+.bn.new { border-top-color: #9b6bd6; }
+.bn small { display: block; font-size: 16px; color: #6b7785; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 6px; }
+.bn li { font-size: 21px !important; margin: 0.45em 0 !important; }
+</style>
+
+---
+layout: default
+title: 'A template set'
+class: code-xs
+---
+
+<div class="an">
+<div>
+
+```yaml
+# zenwave-templates.yml
+name: backend-quarkus
+requires:
+  zenwave-sdk: '>=2.11'
+generators:
+  backend-quarkus:
+    plugin: io.zenwave360.sdk.plugins.ZdlProjectPlugin
+    helpers:
+      - zdl
+      - naming
+      - helpers/backend.js
+      - helpers/quarkus.js
+    options:
+      persistence: { type: string, default: jpa }
+      useJMolecules: { type: boolean, default: false }
+```
+
+</div>
+<div>
+
+```bash
+# generate a project from the models
+zw -p ZdlProjectPlugin \
+   zdlFile=zenwave-model.zdl \
+   "templates=./quarkus#backend-quarkus"
+```
+
+<ul class="an-l">
+  <li><code>zenwave-templates.yml</code> · the manifest</li>
+  <li><code>templates/</code> · Handlebars</li>
+  <li><code>helpers/*.js</code> · logic in JavaScript</li>
+  <li><code>ARCHITECTURE.md</code> · the decisions, in prose</li>
+</ul>
+
+</div>
+</div>
+
+<!-- Real manifest from zenwave-sdk-template-examples/template-sets/quarkus. The ARCHITECTURE.md records the decisions the templates apply: the template set is the executable ADR, the Markdown only explains it. -->
+
+<style>
+.an { display: grid; grid-template-columns: 1.1fr 1fr; gap: 24px; margin-top: -6px; }
+.an-l { list-style: none; margin: 14px 0 0; padding: 0; }
+.an-l li { font-size: 17px !important; margin: 0.4em 0 !important; color: #31394d; }
+</style>
+
+---
+layout: default
+title: 'Your templates in an afternoon'
+---
+
+<div class="lp">
+  <div class="lp-box ref"><small>you</small><b>A reference project</b><span>the code your team considers well done</span></div>
+  <span class="lp-arr">→</span>
+  <div class="lp-box ag"><small>agent</small><b>Extract templates</b><span>manifest, Handlebars, JS helpers</span></div>
+  <span class="lp-arr">→</span>
+  <div class="lp-box ag"><small>agent</small><b>Generate a sample</b><span>from a ZDL model</span></div>
+  <span class="lp-arr">→</span>
+  <div class="lp-box or"><small>oracle</small><b>Compile and test it</b><span>with the stack's own build</span></div>
+</div>
+<div class="lp-back">↺ fix the templates, regenerate · no generator build in the loop</div>
+
+<p v-click class="lp-q">Quarkus: two afternoons. Grok did the first half; three weeks later, Claude Code finished it.<br/>It generates the whole Arcadia modulith.</p>
+
+<!-- The loop is fast because nothing in it builds the generator: the agent edits text files, generates a sample project and compiles it with Maven, npm, whatever the stack uses. That compilation is the feedback. Recipe in zenwave-sdk-template-examples/NEW-EXAMPLE.md: reference app, extract the templates, verify the generator. -->
+
+<style>
+.lp { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
+.lp-arr { font-size: 28px; color: #31394d; }
+.lp-box { flex: 1; padding: 10px 12px; background: #fff; box-shadow: 0 4px 14px rgba(49,57,77,.18); border-top: 6px solid #31394d; border-radius: 6px; }
+.lp-box small { display: block; font-size: 12px; color: #6b7785; text-transform: uppercase; letter-spacing: .05em; }
+.lp-box b { display: block; font-size: 18px; color: #31394d; }
+.lp-box span { display: block; font-size: 14px; color: #6b7785; }
+.lp-box.ref { border-top-color: #00abc5; } .lp-box.ag { border-top-color: #9b6bd6; } .lp-box.or { border-top-color: #3fb27f; }
+.lp-back { margin: 12px 0 0 auto; width: 72%; text-align: center; font-size: 17px; color: #3fb27f; font-weight: 700; border-top: 2px dashed #3fb27f; padding-top: 6px; }
+.lp-q { margin-top: 30px !important; font-size: 23px; font-weight: 700; text-align: center; color: #31394d; line-height: 1.4 !important; }
+</style>
+
+---
+layout: default
+title: 'Same model, many stacks'
+---
+
+<table class="gl">
+  <thead><tr><th>Template set</th><th>Stack</th></tr></thead>
+  <tbody>
+    <tr><td>quarkus</td><td>Quarkus · JAX-RS · CDI · Hibernate ORM · MapStruct · SmallRye Kafka</td></tr>
+    <tr><td>nodejs-rest-api</td><td>TypeScript · Fastify · Prisma · PostgreSQL · Kafka/Avro</td></tr>
+    <tr class="ui"><td>node-ssr-htmx</td><td>TypeScript · Fastify · server-rendered TSX (JSX, no React) · htmx · daisyUI</td></tr>
+    <tr class="ui"><td>springmvc</td><td>Spring MVC · Thymeleaf · htmx</td></tr>
+    <tr class="ui"><td>springmvc-jte</td><td>Spring MVC · jte (typed, compiled templates) · htmx</td></tr>
+    <tr><td><i>backend default</i></td><td>Spring Boot · Java / Kotlin <span class="gl-n">(the original, in the SDK)</span></td></tr>
+  </tbody>
+</table>
+
+<p class="gl-foot">github.com/ZenWave360/zenwave-sdk-template-examples · <span class="gl-ui">■</span> with UI</p>
+
+<!-- Not official generators: examples of what the customization can do. Most were built by agents from a reference app. The ones in blue generate a UI too: next section. -->
+
+<style>
+.gl { width: 100%; border-collapse: collapse; font-size: 19px; color: #31394d; }
+.gl th { text-align: left; padding: 6px 12px; border-bottom: 3px solid #31394d; }
+.gl td { padding: 8px 12px; border-bottom: 1px solid #d6dbe1; }
+.gl td:first-child { font-family: 'Roboto Mono', Consolas, monospace; font-size: 17px; color: #9b6bd6; white-space: nowrap; }
+.gl tr.ui td:first-child { color: #00abc5; font-weight: 700; }
+.gl-n { color: #6b7785; font-size: 15px; }
+.gl-foot { margin-top: 16px !important; text-align: center; font-size: 16px; color: #6b7785; }
+.gl-ui { color: #00abc5; }
+</style>
+
+---
+layout: section
+title: 'Self-contained systems'
+---
+
+<h1 style="font-size:64px !important;text-align:center">Self-contained systems</h1>
+
+<!-- The model reaches the UI. -->
+
+---
+layout: two-columns
+title: 'The model describes the stable parts of a UI'
+class: code-xs
+---
+
+::left::
+
+```zfl
+@aggregate
+@lifecycle(field: status, initial: ACTIVE)
+entity Subscription {
+  customerEmail String required maxlength(254)
+}
+
+input CancelInput {
+  @widget("textarea")
+  reason String required maxlength(500)
+}
+
+@ui("/subscriptions")
+service SubscriptionService for (Subscription) {
+  @transition(to: ACTIVE)
+  subscribe(SubscribeInput) Subscription
+
+  @transition(from: ACTIVE, to: PAUSED)
+  pauseSubscription(id, PauseInput) Subscription
+
+  @transition(from: [ACTIVE, PAUSED], to: CANCELLED)
+  cancelSubscription(id, CancelInput) Subscription
+}
+```
+
+::right::
+
+<div class="sm">
+<b class="sm-h">From the ZDL</b>
+<ul>
+  <li>Controllers, one per form and list</li>
+  <li>Forms and controls, with stable ids</li>
+  <li>Lists with search and paging</li>
+  <li>Actions allowed by state, from <code>@transition</code></li>
+  <li>i18n keys</li>
+</ul>
+<b class="sm-h last">The last mile</b>
+<ul class="lm">
+  <li>Layout, navigation, visual design</li>
+  <li>Rich interactions</li>
+</ul>
+</div>
+
+<!-- Two annotations: @ui on a service, @widget on a field. The model does not describe layout or navigation; it describes what is stable. Stable ids become selectors for UI acceptance tests that survive a redesign. The server is still the authority: the UI hides actions not allowed in that state, and the service rejects them anyway. -->
+
+<style>
+.sm { padding-left: 10px; }
+.sm-h { display: block; font-size: 19px; color: #00abc5; margin-bottom: 4px; }
+.sm-h.last { color: #9b6bd6; margin-top: 18px; }
+.sm li { font-size: 18px !important; margin: 0.25em 0 !important; }
+</style>
+
+---
+layout: default
+title: 'Why self-contained systems'
+---
+
+<div class="wy">
+<div class="wy-col">
+  <small>Front end and back end split by OpenAPI</small>
+  <ul>
+    <li>Two repos, two teams, often two languages</li>
+    <li>The UI would need OpenAPI <b>and</b> the ZDL, merged</li>
+    <li>A layer of complexity we have not taken on</li>
+  </ul>
+</div>
+<div class="wy-col scs" v-click>
+  <small>One self-contained system per bounded context</small>
+  <ul>
+    <li>UI rendered on the server, same stack as the back end</li>
+    <li>The ZDL alone describes all of it</li>
+    <li>One language, one repo: an agent builds a vertical slice without jumping stacks</li>
+  </ul>
+</div>
+</div>
+
+<!-- scs-architecture.org. For agents, a self-contained system is a smaller, coherent context. This is not for complex products where front and back are separate products behind an API: merging the OpenAPI with the ZDL is a different problem. -->
+
+<style>
+.wy { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 6px; }
+.wy-col { padding: 14px 18px; background: #fff; box-shadow: 0 4px 14px rgba(49,57,77,.18); border-top: 8px solid #9aa5b1; border-radius: 6px; }
+.wy-col.scs { border-top-color: #00abc5; }
+.wy-col small { display: block; font-size: 16px; color: #6b7785; text-transform: uppercase; letter-spacing: .04em; margin-bottom: 8px; }
+.wy-col li { font-size: 21px !important; margin: 0.45em 0 !important; }
+</style>
+
+---
+layout: two-columns
+title: 'Same model, two UIs'
+---
+
+::left::
+
+<Shot src="/showcase-springmvc-jte-subscriptions.png" todo="Screenshot: showcase/springmvc-jte-subscriptions (Spring MVC + jte + htmx)" h="330px" />
+
+<p class="sc-cap">Spring MVC · jte · htmx</p>
+
+::right::
+
+<Shot src="/showcase-node-ssr-htmx-subscriptions.png" todo="Screenshot: showcase/node-ssr-htmx-subscriptions (Node + TSX + htmx + daisyUI)" h="330px" />
+
+<p class="sc-cap">Node · server-rendered TSX · htmx · daisyUI</p>
+
+<!-- Same subscriptions ZDL, two template sets. Both generated projects are kept in git in zenwave-sdk-template-examples/showcase, with one commit for the archetype and one for the generated code. -->
+
+<style>
+.sc-cap { text-align: center; font-size: 18px !important; color: #6b7785; margin-top: 6px !important; }
+</style>
+
+---
+layout: default
+title: 'Markdown ADRs or executable ADRs?'
+---
+
+<div class="aq">
+<div class="aq-col md">
+  <small>Markdown ADRs</small>
+  <b>Write them, and hope</b>
+  <span>agents and people follow them · reviewers check them · they drift</span>
+</div>
+<div class="aq-col ex" v-click>
+  <small>Executable ADRs</small>
+  <b>A reference project + a template set</b>
+  <span>applied the same way every time · change the template, regenerate</span>
+</div>
+</div>
+
+<div v-click class="aq-xp">
+  <b>Next experiment · models only</b>
+  <span>A · models + generator (done) &nbsp;·&nbsp; B · models + Markdown ADRs &nbsp;·&nbsp; C · models + a template set built by an agent</span>
+  <span>Same models, same tests: how many decisions had to be written, and how much entropy without them?</span>
+</div>
+
+<!-- Open question for the room. First step of the experiment: extract every decision the archetype and the generator took that nobody wrote down. If the catalog is ready by Thursday, quote its size here. -->
+
+<style>
+.aq { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 0; }
+.aq-col { display: flex; flex-direction: column; gap: 6px; padding: 14px 18px; background: #fff; box-shadow: 0 4px 14px rgba(49,57,77,.18); border-top: 8px solid #9aa5b1; border-radius: 6px; }
+.aq-col.ex { border-top-color: #9b6bd6; }
+.aq-col small { font-size: 15px; color: #6b7785; text-transform: uppercase; letter-spacing: .05em; }
+.aq-col b { font-size: 26px; color: #31394d; }
+.aq-col span { font-size: 18px; color: #31394d; }
+.aq-xp { display: flex; flex-direction: column; gap: 6px; margin-top: 26px; padding: 12px 16px; border-left: 6px solid #f7a81b; background: #fff; box-shadow: 0 4px 14px rgba(49,57,77,.18); }
+.aq-xp b { font-size: 20px; color: #31394d; }
+.aq-xp span { font-size: 17px; color: #31394d; }
+</style>
+
+---
 layout: section
 title: ''
 ---
 
 <h1 style="font-size:64px !important;text-align:center">Extra Ball</h1>
 
-<!-- Extra Ball 2/5: architecture manifest -->
+<!-- Extra balls: architecture manifest, EventCatalog, Terraform. Only if there is time; here for whoever opens the slides. -->
 
 ---
 layout: section
@@ -1480,61 +1747,29 @@ title: 'Software Engineering in 2026'
       <li class="p1"><ph-compass-bold class="ic" />Understanding the domain <span v-click="1" class="pillar">DDD as Code</span></li>
       <li class="p2"><ph-seal-check-bold class="ic" />Proving the design is correct <span v-click="2" class="pillar">Formal Verification</span></li>
       <li class="p3"><ph-flask-bold class="ic" />Validating the result <span v-click="3" class="pillar">Verification Contract</span></li>
+      <li class="p4"><ph-stack-bold class="ic" />Keeping entropy low <span v-click="4" class="pillar">Deterministic Architecture</span></li>
     </ul>
   </li>
 </ul>
 
-<!-- Recap: same opening slide, now with the answers. DDD: fully answered today (DDD as code: ZFL + ZDL). FV: a first look, still a hypothesis (ZFL + ZDL → TLA+). SbE: examples agreed and approved BEFORE handing the spec to the agent; independent check of the code (acceptance tests in the demo). Series on ivangsa.com. -->
+<p v-click="5" class="cl-thread">Deterministic where you can, LLM where you must.</p>
+
+<!-- Recap with the four answers. The book: When Code Is Cheap, early access on Leanpub. -->
 
 <style>
 .opening-list { list-style: none; margin: 0; padding: 0; text-align: left; }
-.opening-list li { font-size: 40px !important; font-weight: 700; line-height: 1.3 !important; margin: 0.5em 0 !important; color: #31394d; }
+.opening-list li { font-size: 36px !important; font-weight: 700; line-height: 1.3 !important; margin: 0.4em 0 !important; color: #31394d; }
 .opening-list .ic { display: inline-block; width: 1.1em; height: 1.1em; margin-right: 0.5em; vertical-align: -0.2em; color: #6b7785; }
-.opening-list ul { list-style: none; margin: 0.5em 0 0 1.6em; padding: 0; }
-.opening-list ul li { font-size: 32px !important; font-weight: 700; margin: 0.45em 0 !important; }
+.opening-list ul { list-style: none; margin: 0.4em 0 0 1.6em; padding: 0; }
+.opening-list ul li { font-size: 27px !important; font-weight: 700; margin: 0.3em 0 !important; }
 .opening-list .pillar { margin-left: 0.4em; padding: 0 0.35em; border-radius: 6px; font-size: 0.8em; color: #fff; }
 .opening-list .p1 .pillar { background: #00abc5; }
 .opening-list .p2 .pillar { background: #f7a81b; color: #31394d; }
 .opening-list .p3 .pillar { background: #3fb27f; }
+.opening-list .p4 .pillar { background: #9b6bd6; }
 .opening-list .code { color: #00abc5; }
 .opening-list .verify { color: #f7a81b; }
-</style>
-
----
-layout: default
-title: 'Software Engineering in 2026'
-hide: true
----
-
-<div class="recap">
-  <p class="recap-q">Code is cheap. <span class="verify">Design and verification</span> still not.</p>
-  <div class="recap-row spec">
-    <span class="q"><ph-compass-bold class="ic" />Understanding the domain</span>
-    <span v-click="1" class="a">→ DDD as code: ZFL + ZDL</span>
-  </div>
-  <div class="recap-row prove">
-    <span class="q"><ph-seal-check-bold class="ic" />Proving the design</span>
-    <span v-click="2" class="a">→ towards Formal Verification</span>
-  </div>
-  <div class="recap-row sbe">
-    <span class="q"><ph-flask-bold class="ic" />Validating the result</span>
-    <span v-click="3" class="a">→ Specification by Example</span>
-  </div>
-</div>
-
-<!-- Recap: the three pillars of agentic engineering. Pillar 1: fully answered today (DDD as code). Pillar 2: a first look, still a hypothesis (ZFL + ZDL → TLA+). Pillar 3: concrete examples agreed and approved BEFORE handing the spec to the agent; an independent check of the code it produces (acceptance tests in the demo). Series on ivangsa.com. -->
-
-<style>
-.recap { display: flex; flex-direction: column; gap: 22px; margin-top: 10px; }
-.recap .ic { display: inline-block; width: 1.1em; height: 1.1em; margin-right: 0.5em; vertical-align: -0.2em; color: #6b7785; }
-.recap-q { margin: 0 0 6px !important; font-size: 36px !important; font-weight: 700; color: #31394d; }
-.recap-q .verify { color: #f7a81b; }
-.recap-row { display: flex; align-items: baseline; gap: 18px; margin-left: 1.2em; font-size: 30px; font-weight: 700; color: #31394d; }
-.recap-row .q { flex: none; width: 450px; }
-.recap-row .a { font-weight: 700; color: #31394d; }
-.recap-row.spec .q, .recap-row.spec .q .ic, .recap-row.spec .a { color: #00abc5; }
-.recap-row.prove .a { color: #f7a81b; }
-.recap-row.sbe .a { color: #3fb27f; }
+.cl-thread { margin-top: 16px !important; font-size: 26px; font-weight: 700; text-align: center; color: #9b6bd6; }
 </style>
 
 ---
@@ -1584,12 +1819,22 @@ title: 'Resources'
 **ZenWave**
 
 - [zenwave360.io](https://www.zenwave360.io/)
+- [Template set examples](https://github.com/ZenWave360/zenwave-sdk-template-examples)
+- [dsl-kotlin: parser, state machines, flow explorer](https://github.com/ZenWave360/dsl-kotlin)
 - [ZenWave SDD skills](https://github.com/ZenWave360/zenwave-sdd)
 - [ZenWave Platform · VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=ZenWave360.zenwave-platform)
 
 **Formal verification**
 
 - [TLA+: a high-level view (Leslie Lamport)](https://lamport.org/tla/high-level-view.html)
+
+**Self-contained systems**
+
+- [scs-architecture.org](https://scs-architecture.org/)
+
+**The book**
+
+- [When Code Is Cheap · Leanpub](https://leanpub.com/when-code-is-cheap)
 
 </div>
 <div>

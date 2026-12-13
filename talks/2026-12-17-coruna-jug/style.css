@@ -19,3 +19,6 @@
 }
 .dsl-badge.prod { border-left: 6px solid #3fb27f; }
 .dsl-badge.new { border-left: 6px solid #f7a81b; }
+
+/* new-material slides: dense code */
+.code-xs { --slidev-code-font-size: 13px; --slidev-code-line-height: 1.35; }
