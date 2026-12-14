@@ -357,7 +357,7 @@ do reserveStock {
 </div>
 
 <style>
-.zfl-sync .slidev-code { margin-top: -12px !important; --slidev-code-font-size: 15px; --slidev-code-line-height: 1.35; }
+.zfl-sync .slidev-code { margin-top: -12px !important; --slidev-code-font-size: 19px; --slidev-code-line-height: 1.35; }
 </style>
 
 <!-- Not everything is an event. The checkout calls inventory synchronously: call names the operation, on <Response> maps each response to the event the caller emits. The callee is a plain "do": owner service + its responses. Example from Arcadia Editions: stock is reserved on the customer's request, 409 if sold out. -->
@@ -556,6 +556,17 @@ title: 'Built to last: Events'
 <div style="margin:-34px -55px -38px;height:457px;box-sizing:border-box;padding:10px;display:flex;align-items:center;justify-content:center">
 <Shot src="/zdl-events.png" todo="ZDL: OrderConfirmed event" h="400px" />
 </div>
+
+---
+layout: default
+title: 'One Model, Many Projections'
+---
+
+<div style="margin:-34px -55px -38px;height:457px;box-sizing:border-box;padding:10px;display:flex;align-items:center;justify-content:center">
+<Shot src="/one-model-many-projections.png" todo="One model, many projections" h="437px" />
+</div>
+
+<!-- One source (ZFL + ZDL, written with the person in the loop), many projections: event flow, sequence diagrams, class diagram, state machine, OpenAPI, AsyncAPI, code + tests. -->
 
 ---
 layout: default
@@ -872,6 +883,91 @@ title: 'Arcadia Editions in numbers (Dec)'
 
 ---
 layout: default
+title: 'Deterministic Generation'
+---
+
+<div style="margin:-34px -55px -38px;height:457px;box-sizing:border-box;padding:10px 0;display:flex;align-items:center;justify-content:center">
+<Shot src="/zenwave-website-light.png" todo="Screenshot: ZenWave website" h="437px" />
+</div>
+
+<!-- Flashback: ZenWave -->
+
+---
+layout: default
+title: 'The models were not alone'
+---
+
+<div class="na">
+<div class="na-col">
+  <b class="na-h">Java modulith · who wrote the lines</b>
+  <div class="na-lbl">Total <small>~17,000 lines</small></div>
+  <div class="na-bar">
+    <div class="r" style="width:3%"></div>
+    <div class="g" style="width:58%">~58% generator</div>
+    <div class="a" style="width:39%">~39% agents</div>
+  </div>
+  <div class="na-two">
+    <div>
+      <div class="na-lbl">Production <small>~8,000</small></div>
+      <div class="na-bar">
+        <div class="r" style="width:6%"></div>
+        <div class="g" style="width:78%">~77%</div>
+        <div class="a" style="width:16%">~16%</div>
+      </div>
+    </div>
+    <div>
+      <div class="na-lbl">Tests <small>8,961</small></div>
+      <div class="na-bar">
+        <div class="g" style="width:40%">40%</div>
+        <div class="a" style="width:60%">60%</div>
+      </div>
+    </div>
+  </div>
+  <p class="na-p"><span class="k r"></span>archetype <span class="k g"></span>generator <span class="k a"></span>agents · final Java lines, one project · getters/setters excluded (~32% of production, boilerplate) · estimate</p>
+</div>
+<div class="na-col">
+  <b class="na-h">What the tasks were about</b>
+  <ul class="na-l">
+    <li><span>business logic bodies</span><b>~26%</b></li>
+    <li><span>flow tests</span><b>~27%</b></li>
+    <li><span>review fixes</span><b>~23%</b></li>
+    <li><span>mappers</span><b>~5%</b></li>
+  </ul>
+</div>
+</div>
+
+<ul v-click class="na-verdict">
+  <li>Models: the complete <span class="f">functional</span> spec</li>
+  <li>Generator: the <span class="t">technical</span> baseline, as executable ADRs</li>
+</ul>
+
+<!-- Honest correction of last month's claim. The agents built everything from the models, but on top of code generated from an archetype. The tasks were the last mile: what a deterministic generator cannot know because it reads structure, not meaning. reserveStock becomes a method, an endpoint and a test; what reserving stock means is the agent's job. Test data is not a task: it is produced before the board. Numbers (arm A, git blame on final Java lines; does not count lines written and later deleted): production 11,802 lines = 85% generator (74.5% first generation + 10.2% later regenerations), 4% archetype, 11% agents (1,309 lines); tests 8,961 = 40% generator, 60% agents (5,402). Total 20,763 = ~65% / ~2% / ~32% (last month's figure). 80% of what the agents wrote are tests. Getters/setters are ~32% of production lines; without them ~77% generator / ~16% agents (estimate). Slide shows the without-getters/setters estimate: production ~8,000 lines (11,802 x 0.68): ~6% archetype, ~77% generator, ~16% agents; total ~17,000 (+ 8,961 tests): ~3% / ~58% / ~39% (derived). With getters/setters: production 85/4/11, total 65/2/32. Worst case, counting every regenerated line as hand-written: 21% outside generator + archetype. 55% of the generated files were never touched. -->
+
+<style>
+.na { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; margin-top: 0; }
+.na-col { padding: 14px 18px; background: #fff; box-shadow: 0 4px 14px rgba(49,57,77,.18); border-radius: 6px; }
+.na-h { display: block; font-size: 18px; color: #31394d; margin-bottom: 12px; }
+.na-bar { display: flex; height: 44px; border-radius: 6px; overflow: hidden; font-size: 15px; font-weight: 700; }
+.na-bar div { display: flex; align-items: center; justify-content: center; color: #fff; }
+.na-bar .g { background: #00abc5; } .na-bar .a { background: #9b6bd6; } .na-bar .r { background: #9aa5b1; }
+.na-two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.na-pct { font-size: 12px; font-weight: 700; text-align: right; margin-top: 2px; }
+.na-pct .a { color: #9b6bd6; }
+.na-lbl { font-size: 15px; font-weight: 700; color: #31394d; margin: 8px 0 4px; }
+.na-lbl small { font-weight: 400; color: #6b7785; margin-left: 6px; }
+.na-bar { height: 34px !important; }
+.na-p .k { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin: 0 3px 0 6px; }
+.na-p .k.g { background: #00abc5; } .na-p .k.r { background: #9aa5b1; } .na-p .k.a { background: #9b6bd6; }
+.na-p { font-size: 12px !important; color: #6b7785; margin-top: 10px !important; line-height: 1.4 !important; }
+.na-l { list-style: none; margin: 0; padding: 0; }
+.na-l li { display: flex; justify-content: space-between; font-size: 18px !important; margin: 0.35em 0 !important; color: #31394d; border-bottom: 1px solid #e2e8f0; }
+.na-verdict { margin: 22px auto 0 !important; width: fit-content; font-size: 22px; font-weight: 700; color: #31394d; line-height: 1.4 !important; }
+.na-verdict li { font-size: 22px !important; margin: 0.2em 0 !important; }
+.na-verdict .f { color: #00abc5; } .na-verdict .t { color: #9b6bd6; }
+</style>
+
+---
+layout: default
 title: 'Functional spec vs technical spec'
 ---
 
@@ -893,22 +989,14 @@ title: 'Functional spec vs technical spec'
     <div class="fb-m">687 LOC · 482 NCLOC</div>
     <div class="fb-t">~0.9k per task</div>
   </div>
-  <div class="fb vf">
-    <div class="fb-h">Verification</div>
-    <div class="fb-s">what proves it</div>
-    <div class="fb-w">Scenario matrix</div>
-    <div class="fb-n">~2.9k</div>
-    <div class="fb-m">28 scenarios · more later</div>
-  </div>
 </div>
 
 <div class="ctx">
-  <div class="ctx-lbls top"><span class="l-fn">▼ ~22k in total</span></div>
+  <div class="ctx-lbls top"><span class="l-fn">▼ ~19k in total</span></div>
   <div class="ctx-bar">
     <div class="ctx-smart" style="width:10%"></div>
     <div class="ctx-seg" style="left:0;width:1.18%;background:#f7a81b"></div>
     <div class="ctx-seg" style="left:1.18%;width:0.74%;background:#00abc5"></div>
-    <div class="ctx-seg" style="left:1.92%;width:0.29%;background:#3fb27f;opacity:.5"></div>
   </div>
   <div class="ctx-lbls">
     <span class="l-smart" style="left:10%">▲ smart zone ~100k</span>
@@ -916,11 +1004,11 @@ title: 'Functional spec vs technical spec'
   </div>
 </div>
 
-<!-- Models are the full functional spec; the deterministic generator holds the technical decisions as executable templates. Experiment: an orchestrator builds the Java modular monolith from the models + 22 approved ADRs, without the generator. Technical spec is smaller than the functional one (~7.4k vs ~11.8k) and each task loads only its ADRs (~0.9k avg over the board, 0.3k-1.9k). The OpenAPI is not counted: it is derived from the ZDL; only the overlay (400/409 the ZDL cannot express, ~0.4k) is a technical decision. Verification only hinted here: the scenario matrix (28 chains, expected state per aggregate) is the verification contract, presented later. Counted 2026-12-14 from arcadia-editions-models-only-experiment @0f01224 (inputs/ + adr-catalog/approved/), chars/4. -->
+<!-- Models are the full functional spec; the deterministic generator holds the technical decisions as executable templates. Experiment: an orchestrator builds the Java modular monolith from the models + 22 approved ADRs, without the generator. Technical spec is smaller than the functional one (~7.4k vs ~11.8k) and each task loads only its ADRs (~0.9k avg over the board, 0.3k-1.9k). The OpenAPI is not counted: it is derived from the ZDL; only the overlay (400/409 the ZDL cannot express, ~0.4k) is a technical decision. Counted 2026-12-14 from arcadia-editions-models-only-experiment @0f01224 (inputs/ + adr-catalog/approved/), chars/4. -->
 
 <style>
 .ft-lead { font-size: 22px !important; color: #31394d; margin: -14px 0 16px !important; }
-.ft3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 22px; }
+.ft3 { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; width: 78%; margin: 0 auto; }
 .fb { border-top: 6px solid; border-radius: 6px; background: #fff; box-shadow: 0 4px 14px rgba(49,57,77,.15); padding: 12px 16px 14px; text-align: center; color: #31394d; }
 .fb.fn { border-top-color: #f7a81b; } .fb.tc { border-top-color: #00abc5; }
 .fb.vf { border-top-color: #3fb27f; opacity: .5; }
@@ -976,6 +1064,38 @@ title: 'Same functional task, twice the prompt'
 </style>
 
 ---
+layout: default
+title: 'Same model, many stacks'
+---
+
+<table class="gl">
+  <thead><tr><th>Template set</th><th>Stack</th></tr></thead>
+  <tbody>
+    <tr><td>quarkus</td><td>Quarkus · JAX-RS · CDI · Hibernate ORM · MapStruct · SmallRye Kafka</td></tr>
+    <tr><td>nodejs-rest-api</td><td>TypeScript · Fastify · Prisma · PostgreSQL · Kafka/Avro</td></tr>
+    <tr class="ui"><td>node-ssr-htmx</td><td>TypeScript · Fastify · server-rendered TSX (JSX, no React) · htmx · daisyUI</td></tr>
+    <tr class="ui"><td>springmvc</td><td>Spring MVC · Thymeleaf · htmx</td></tr>
+    <tr class="ui"><td>springmvc-jte</td><td>Spring MVC · jte (typed, compiled templates) · htmx</td></tr>
+    <tr><td><i>backend default</i></td><td>Spring Boot · Java / Kotlin <span class="gl-n">(the original, in the SDK)</span></td></tr>
+  </tbody>
+</table>
+
+<p class="gl-foot">github.com/ZenWave360/zenwave-sdk-template-examples · <span class="gl-ui">■</span> with UI</p>
+
+<!-- Not official generators: examples of what the customization can do. Most were built by agents from a reference app. The ones in blue generate a UI too: next section. -->
+
+<style>
+.gl { width: 100%; border-collapse: collapse; font-size: 19px; color: #31394d; }
+.gl th { text-align: left; padding: 6px 12px; border-bottom: 3px solid #31394d; }
+.gl td { padding: 8px 12px; border-bottom: 1px solid #d6dbe1; }
+.gl td:first-child { font-family: 'Roboto Mono', Consolas, monospace; font-size: 17px; color: #9b6bd6; white-space: nowrap; }
+.gl tr.ui td:first-child { color: #00abc5; font-weight: 700; }
+.gl-n { color: #6b7785; font-size: 15px; }
+.gl-foot { margin-top: 16px !important; text-align: center; font-size: 16px; color: #6b7785; }
+.gl-ui { color: #00abc5; }
+</style>
+
+---
 layout: section
 title: 'Formal Verification'
 ---
@@ -1025,6 +1145,85 @@ title: 'What a formal specification describes'
 .fspec li b { color: #d98f0a; }
 .fspec .ic { display: inline-block; width: 1.1em; height: 1.1em; margin-right: 0.5em; vertical-align: -0.2em; color: #f7a81b; }
 </style>
+
+---
+layout: default
+title: 'An experiment: model-checking Arcadia Editions'
+---
+
+<div class="xp">
+<div class="xp-col">
+<b class="xp-h">Exploring every path · Place Order flow</b>
+<table class="xp-t">
+  <tbody>
+    <tr><td>Parsing</td><td>7 of 7 files conform to their grammars</td></tr>
+    <tr><td>Static checks ZFL ↔ ZDL</td><td><strong>19 errors</strong></td></tr>
+    <tr><td>All paths, one order</td><td>220 states · 8 final states · <strong class="bad">3 incorrect</strong></td></tr>
+    <tr><td>Repaired design</td><td>312 states · <strong class="ok">no incorrect final states</strong></td></tr>
+  </tbody>
+</table>
+</div>
+<div class="xp-col">
+<b class="xp-h">How far from TLA+? <small>0 = vocabulary · 100 = mechanical translation</small></b>
+<table class="xp-t">
+  <tbody>
+    <tr><td>Current Arcadia domain models</td><td class="n">30–45</td></tr>
+    <tr><td>With stricter modelling discipline</td><td class="n">45–58</td></tr>
+    <tr><td>With five additional language conventions</td><td class="n">65–80</td></tr>
+    <tr><td>Reference TLA+ specification</td><td class="n">100</td></tr>
+  </tbody>
+</table>
+</div>
+</div>
+
+<!-- Independent agent run: only the two grammars, their docs and the Arcadia models (1 ZFL + 6 ZDLs). ~1,200 lines of Python, no TLA+ tooling. 19 errors from static analysis alone. 3 incorrect final states: customer charged for a cancelled order, orphaned payment hold, fulfillment scheduled on a cancelled order. First one: race between happy path and reservation timer. Catch: it had to assume event delivery, timers, unexpected states; properties came from prose. Scores: one agent's judgment, one slice of one flow, reference spec not reviewed nor run through TLC. Not verification coverage. Missing: execution semantics, outcome↔state link, explicit correct end states. Markdown SDD spec: ~5–10 (different scale). -->
+
+<style>
+.xp { display: flex; gap: 24px; margin-top: 4px; }
+.xp-col { flex: 1; padding: 10px 14px; background: #fff; box-shadow: 0 4px 14px rgba(49,57,77,.18); border-top: 6px solid #f7a81b; border-radius: 6px; }
+.xp-h { display: block; font-size: 18px; color: #31394d; margin-bottom: 6px; }
+.xp-h small { display: block; font-weight: 400; font-size: 13px; color: #6b7785; }
+.xp-t { width: 100%; border-collapse: collapse; font-size: 16px; color: #31394d; }
+.xp-t td { padding: 7px 6px; border-bottom: 1px solid #d6dbe1; vertical-align: top; }
+.xp-t td:first-child { color: #6b7785; }
+.xp-t td.n { text-align: right; font-weight: 700; white-space: nowrap; }
+.xp-t .bad { color: #d64545; }
+.xp-t .ok { color: #3fb27f; }
+</style>
+
+---
+layout: two-columns
+title: 'ZFL → state machine per bounded context'
+---
+
+::left::
+
+<h3 style="font-size:1.4em">Process level: transitions between systems</h3>
+
+```mermaid {scale: 0.7}
+sequenceDiagram
+    Customer->>Orders: startOrderCheckout
+    Orders->>Payments: authorizePayment
+    Payments-->>Orders: PaymentAuthorized
+    Orders->>Orders: confirmOrder
+```
+
+<p style="font-size:0.8em">Each system owns its state machine. Zoom in: <b>Orders</b></p>
+
+::right::
+
+<div style="border-left:2px solid #ccc;padding-left:24px;margin-left:24px">
+
+```mermaid {scale: 0.75}
+stateDiagram-v2
+    [*] --> CREATED : startOrderCheckout
+    CREATED --> CONFIRMED : confirmOrder
+    CREATED --> CANCELLED : cancelOrder
+    CONFIRMED --> CANCELLED : cancelOrder
+    CANCELLED --> [*]
+```
+
+</div>
 
 ---
 layout: two-columns
@@ -1094,72 +1293,6 @@ NoLeak == (payment = "DECLINED")
 </style>
 
 ---
-layout: default
-title: 'An experiment: model-checking Arcadia Editions'
----
-
-<div class="xp">
-<div class="xp-col">
-<b class="xp-h">Exploring every path · Place Order flow</b>
-<table class="xp-t">
-  <tbody>
-    <tr><td>Parsing</td><td>7 of 7 files conform to their grammars</td></tr>
-    <tr><td>Static checks ZFL ↔ ZDL</td><td><strong>19 errors</strong></td></tr>
-    <tr><td>All paths, one order</td><td>220 states · 8 final states · <strong class="bad">3 incorrect</strong></td></tr>
-    <tr><td>Repaired design</td><td>312 states · <strong class="ok">no incorrect final states</strong></td></tr>
-  </tbody>
-</table>
-</div>
-<div v-click class="xp-col">
-<b class="xp-h">How far from TLA+? <small>0 = vocabulary · 100 = mechanical translation</small></b>
-<table class="xp-t">
-  <tbody>
-    <tr><td>Current Arcadia domain models</td><td class="n">30–45</td></tr>
-    <tr><td>With stricter modelling discipline</td><td class="n">45–58</td></tr>
-    <tr><td>With five additional language conventions</td><td class="n">65–80</td></tr>
-    <tr><td>Reference TLA+ specification</td><td class="n">100</td></tr>
-  </tbody>
-</table>
-</div>
-</div>
-
-<!-- Independent agent run: only the two grammars, their docs and the Arcadia models (1 ZFL + 6 ZDLs). ~1,200 lines of Python, no TLA+ tooling. 19 errors from static analysis alone. 3 incorrect final states: customer charged for a cancelled order, orphaned payment hold, fulfillment scheduled on a cancelled order. First one: race between happy path and reservation timer. Catch: it had to assume event delivery, timers, unexpected states; properties came from prose. Scores: one agent's judgment, one slice of one flow, reference spec not reviewed nor run through TLC. Not verification coverage. Missing: execution semantics, outcome↔state link, explicit correct end states. Markdown SDD spec: ~5–10 (different scale). -->
-
-<style>
-.xp { display: flex; gap: 24px; margin-top: 4px; }
-.xp-col { flex: 1; padding: 10px 14px; background: #fff; box-shadow: 0 4px 14px rgba(49,57,77,.18); border-top: 6px solid #f7a81b; border-radius: 6px; }
-.xp-h { display: block; font-size: 18px; color: #31394d; margin-bottom: 6px; }
-.xp-h small { display: block; font-weight: 400; font-size: 13px; color: #6b7785; }
-.xp-t { width: 100%; border-collapse: collapse; font-size: 16px; color: #31394d; }
-.xp-t td { padding: 7px 6px; border-bottom: 1px solid #d6dbe1; vertical-align: top; }
-.xp-t td:first-child { color: #6b7785; }
-.xp-t td.n { text-align: right; font-weight: 700; white-space: nowrap; }
-.xp-t .bad { color: #d64545; }
-.xp-t .ok { color: #3fb27f; }
-</style>
-
----
-layout: default
-title: 'ZFL is not 100% of TLA+'
----
-
-<div style="margin:-34px -55px -38px;height:457px;box-sizing:border-box;padding:10px;display:flex;align-items:center;justify-content:center">
-<Shot src="/tla-vs-zfl-zdl.webp" todo="Same rule: TLA+ vs ZFL + ZDL" h="437px" />
-</div>
-
-<p v-click class="cp-question">ZFL is not 100% of TLA+ … but humans can read it.</p>
-
-<!-- How many of us write a TLA+ spec for every business flow? I don't. But I do write domain models. If they give a useful subset of FV with a small extra modelling effort: a warning in the IDE, the same checks in CI. Doesn't replace TLA+ or an expert. Still a hypothesis: blog post on ivangsa.com. -->
-
-<style>
-.cp-question {
-  position: absolute; left: 55px; right: 55px; bottom: 18px; margin: 0 !important; padding: 10px 16px;
-  background: #fff; border-left: 6px solid #f7a81b; box-shadow: 0 4px 14px rgba(49,57,77,.18);
-  font-size: 26px; font-weight: 700; color: #31394d; text-align: center;
-}
-</style>
-
----
 layout: two-columns
 title: 'Closer to TLA+: what the models gained'
 class: code-xs
@@ -1217,38 +1350,25 @@ confirmOrder(id, AuthorizationInput)
 </style>
 
 ---
-layout: two-columns
-title: 'ZFL → state machine per bounded context'
+layout: default
+title: 'ZFL is not 100% of TLA+'
 ---
 
-::left::
-
-<h3 style="font-size:1.4em">Process level: transitions between systems</h3>
-
-```mermaid {scale: 0.7}
-sequenceDiagram
-    Customer->>Orders: startOrderCheckout
-    Orders->>Payments: authorizePayment
-    Payments-->>Orders: PaymentAuthorized
-    Orders->>Orders: confirmOrder
-```
-
-<p style="font-size:0.8em">Each system owns its state machine. Zoom in: <b>Orders</b></p>
-
-::right::
-
-<div style="border-left:2px solid #ccc;padding-left:24px;margin-left:24px">
-
-```mermaid {scale: 0.75}
-stateDiagram-v2
-    [*] --> CREATED : startOrderCheckout
-    CREATED --> CONFIRMED : confirmOrder
-    CREATED --> CANCELLED : cancelOrder
-    CONFIRMED --> CANCELLED : cancelOrder
-    CANCELLED --> [*]
-```
-
+<div style="margin:-34px -55px -38px;height:457px;box-sizing:border-box;padding:10px;display:flex;align-items:center;justify-content:center">
+<Shot src="/tla-vs-zfl-zdl.webp" todo="Same rule: TLA+ vs ZFL + ZDL" h="437px" />
 </div>
+
+<p class="cp-question">ZFL is not 100% of TLA+ … but humans can read it.</p>
+
+<!-- How many of us write a TLA+ spec for every business flow? I don't. But I do write domain models. If they give a useful subset of FV with a small extra modelling effort: a warning in the IDE, the same checks in CI. Doesn't replace TLA+ or an expert. Still a hypothesis: blog post on ivangsa.com. -->
+
+<style>
+.cp-question {
+  position: absolute; left: 55px; right: 55px; bottom: 18px; margin: 0 !important; padding: 10px 16px;
+  background: #fff; border-left: 6px solid #f7a81b; box-shadow: 0 4px 14px rgba(49,57,77,.18);
+  font-size: 26px; font-weight: 700; color: #31394d; text-align: center;
+}
+</style>
 
 ---
 layout: default
@@ -1475,76 +1595,6 @@ title: 'Keeping entropy low'
 <h1 style="font-size:64px !important;text-align:center">Keeping entropy low</h1>
 
 <!-- Pillar 4. It came out of the data. -->
-
----
-layout: default
-title: 'The models were not alone'
----
-
-<div class="na">
-<div class="na-col">
-  <b class="na-h">Java modulith · who wrote the lines</b>
-  <div class="na-lbl">Total <small>~17,000 lines</small></div>
-  <div class="na-bar">
-    <div class="r" style="width:3%"></div>
-    <div class="g" style="width:58%">~58% generator</div>
-    <div class="a" style="width:39%">~39% agents</div>
-  </div>
-  <div class="na-two">
-    <div>
-      <div class="na-lbl">Production <small>~8,000</small></div>
-      <div class="na-bar">
-        <div class="r" style="width:6%"></div>
-        <div class="g" style="width:78%">~77%</div>
-        <div class="a" style="width:16%">~16%</div>
-      </div>
-    </div>
-    <div>
-      <div class="na-lbl">Tests <small>8,961</small></div>
-      <div class="na-bar">
-        <div class="g" style="width:40%">40%</div>
-        <div class="a" style="width:60%">60%</div>
-      </div>
-    </div>
-  </div>
-  <p class="na-p"><span class="k r"></span>archetype <span class="k g"></span>generator <span class="k a"></span>agents · final Java lines, one project · getters/setters excluded (~32% of production, boilerplate) · estimate</p>
-</div>
-<div class="na-col">
-  <b class="na-h">What the tasks were about</b>
-  <ul class="na-l">
-    <li><span>business logic bodies</span><b>~26%</b></li>
-    <li><span>flow tests</span><b>~27%</b></li>
-    <li><span>review fixes</span><b>~23%</b></li>
-    <li><span>mappers</span><b>~5%</b></li>
-  </ul>
-</div>
-</div>
-
-<p v-click class="na-verdict">The models are a complete <span class="f">functional</span> spec.<br/>The generator carried the <span class="t">technical</span> baseline: executable ADRs nobody wrote.</p>
-
-<!-- Honest correction of last month's claim. The agents built everything from the models, but on top of code generated from an archetype. The tasks were the last mile: what a deterministic generator cannot know because it reads structure, not meaning. reserveStock becomes a method, an endpoint and a test; what reserving stock means is the agent's job. Test data is not a task: it is produced before the board. Numbers (arm A, git blame on final Java lines; does not count lines written and later deleted): production 11,802 lines = 85% generator (74.5% first generation + 10.2% later regenerations), 4% archetype, 11% agents (1,309 lines); tests 8,961 = 40% generator, 60% agents (5,402). Total 20,763 = ~65% / ~2% / ~32% (last month's figure). 80% of what the agents wrote are tests. Getters/setters are ~32% of production lines; without them ~77% generator / ~16% agents (estimate). Slide shows the without-getters/setters estimate: production ~8,000 lines (11,802 x 0.68): ~6% archetype, ~77% generator, ~16% agents; total ~17,000 (+ 8,961 tests): ~3% / ~58% / ~39% (derived). With getters/setters: production 85/4/11, total 65/2/32. Worst case, counting every regenerated line as hand-written: 21% outside generator + archetype. 55% of the generated files were never touched. -->
-
-<style>
-.na { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; margin-top: 0; }
-.na-col { padding: 14px 18px; background: #fff; box-shadow: 0 4px 14px rgba(49,57,77,.18); border-radius: 6px; }
-.na-h { display: block; font-size: 18px; color: #31394d; margin-bottom: 12px; }
-.na-bar { display: flex; height: 44px; border-radius: 6px; overflow: hidden; font-size: 15px; font-weight: 700; }
-.na-bar div { display: flex; align-items: center; justify-content: center; color: #fff; }
-.na-bar .g { background: #00abc5; } .na-bar .a { background: #9b6bd6; } .na-bar .r { background: #9aa5b1; }
-.na-two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-.na-pct { font-size: 12px; font-weight: 700; text-align: right; margin-top: 2px; }
-.na-pct .a { color: #9b6bd6; }
-.na-lbl { font-size: 15px; font-weight: 700; color: #31394d; margin: 8px 0 4px; }
-.na-lbl small { font-weight: 400; color: #6b7785; margin-left: 6px; }
-.na-bar { height: 34px !important; }
-.na-p .k { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin: 0 3px 0 6px; }
-.na-p .k.g { background: #00abc5; } .na-p .k.r { background: #9aa5b1; } .na-p .k.a { background: #9b6bd6; }
-.na-p { font-size: 12px !important; color: #6b7785; margin-top: 10px !important; line-height: 1.4 !important; }
-.na-l { list-style: none; margin: 0; padding: 0; }
-.na-l li { display: flex; justify-content: space-between; font-size: 18px !important; margin: 0.35em 0 !important; color: #31394d; border-bottom: 1px solid #e2e8f0; }
-.na-verdict { margin-top: 26px !important; font-size: 23px; font-weight: 700; text-align: center; color: #31394d; line-height: 1.4 !important; }
-.na-verdict .f { color: #00abc5; } .na-verdict .t { color: #9b6bd6; }
-</style>
 
 ---
 layout: default
@@ -1865,6 +1915,51 @@ service SubscriptionService for (Subscription) {
 .sm-h { display: block; font-size: 19px; color: #00abc5; margin-bottom: 4px; }
 .sm-h.last { color: #9b6bd6; margin-top: 18px; }
 .sm li { font-size: 18px !important; margin: 0.25em 0 !important; }
+</style>
+
+---
+layout: two-columns
+title: 'Every outcome has a screen'
+---
+
+::left::
+
+```zfl
+@ui(
+  onSuccess: "paymentDetails",
+  onFailure: {
+    VoidFailed: "paymentDetails",
+    PaymentNotFound: "paymentsList"
+  }
+)
+voidPayment(VoidPaymentInput)
+  Payment | VoidFailed | PaymentNotFound
+```
+
+::right::
+
+<div class="oc">
+<b class="oc-h">The command declares its results</b>
+<ul>
+  <li><code>Payment</code> on success</li>
+  <li><code>VoidFailed</code>, <code>PaymentNotFound</code> on failure</li>
+</ul>
+<b class="oc-h">The UI maps each one to a screen</b>
+<ul>
+  <li>Success: back to the payment</li>
+  <li>Void refused: stay on the payment, with the reason</li>
+  <li>Not found: back to the list</li>
+</ul>
+</div>
+
+<!-- Same union return type as in the Closer to TLA+ slide (success | errors): the backend gets one exception per error and a Problem Details response; the UI gets one navigation per outcome. No branch is left to the agent's imagination: what happens after each result is in the model. -->
+
+<style>
+.oc { font-size: 18px; color: #31394d; }
+.oc-h { display: block; font-size: 19px; margin: 4px 0 6px; }
+.oc ul { margin: 0 0 16px !important; }
+.oc li { font-size: 18px !important; margin: 0.25em 0 !important; }
+.oc code { font-size: 16px; }
 </style>
 
 ---
