@@ -57,7 +57,7 @@ title: '2026 was a wild year for software engineering'
 ---
 
 <ul class="wy">
-  <li v-click><b>Dec–Jan:</b> The end of code slop <span>senior-level code generation</span></li>
+  <li v-click><b>Dec–Jan:</b> Senior-level code from the models <span>LLM code you would merge</span></li>
   <li v-click><b>Jan–Feb:</b> Longer autonomous tasks <span>Claude Code and Codex</span></li>
   <li v-click class="bn"><b>Feb–Mar:</b> <em>Bottleneck #1</em> <span>code review</span></li>
   <li v-click><b>Mar–Apr:</b> The age of loops and graphs <span>beyond prompting</span></li>
@@ -118,7 +118,7 @@ title: 'When Code is Cheap'
 .opening-list .p2 .pillar { background: #f7a81b; color: #31394d; }
 .opening-list .p3 .pillar { background: #3fb27f; }
 .opening-list .p4 .pillar { background: #9b6bd6; }
-.opening-list .new { margin-left: 0.5em; font-size: 0.55em; color: #9b6bd6; border: 2px solid #9b6bd6; border-radius: 4px; padding: 0 0.3em; vertical-align: 0.3em; }
+.opening-list .new { margin-left: 0.5em; font-size: 0.55em; color: #9b6bd6; border: 2px solid #9b6bd6; border-radius: 4px; padding: 0 0.3em; position: relative; top: -0.45em; line-height: 1; }
 .opening-list .code { color: #00abc5; }
 .opening-list .verify { color: #f7a81b; }
 </style>
@@ -1692,6 +1692,144 @@ actions:
 </style>
 
 ---
+layout: default
+title: 'Property-Based Testing'
+---
+
+<span class="pb-flag">theory · not tried yet</span>
+
+<p class="pb-lead"><b>Rules that hold for any input</b>. The tool generates hundreds of cases and <b>shrinks</b> a failure to the smallest one.</p>
+<p class="pb-ex"><span>for any sequence of bookings</span> a slot is never booked twice</p>
+
+<div class="pb">
+  <div class="pb-col in">
+    <h3>Inside the implementation <em>easy</em></h3>
+    <ul>
+      <li>Generators straight from the domain types</li>
+      <li>Calls the aggregate directly, synchronously</li>
+      <li>Fast, isolated runs: shrinking just works</li>
+    </ul>
+  </div>
+  <div class="pb-col out">
+    <h3>Black-box, like the EVC <em>hard</em></h3>
+    <ul>
+      <li>Slow runs over HTTP, browser and Kafka</li>
+      <li>Async events: intermediate states unseen</li>
+      <li>Every shrink attempt needs a clean system</li>
+    </ul>
+  </div>
+</div>
+
+<div class="pb-tools">
+  <span class="pb-lbl">Spring Boot</span>
+  <span class="pb-t"><b>jqwik</b> JUnit 5, stateful actions</span>
+  <span class="pb-t"><b>jqwik-spring</b> Spring context</span>
+  <span class="pb-t"><b>Testcontainers</b> real Postgres, Kafka</span>
+  <span class="pb-t"><b>Awaitility</b> async assertions</span>
+  <span class="pb-t bb"><b>Schemathesis</b> black-box, from OpenAPI</span>
+</div>
+
+<!-- Examples pin the behaviour; properties state rules for any input. PBT = generators + properties (invariants) + shrinking. Much easier inside the implementation: types give generators, the aggregate runs in memory and synchronously, each run is fast and isolated, so shrinking can re-run hundreds of times. Black-box against a deployed system: slow, async (event-driven: you cannot observe every intermediate state, only check invariants at quiescence or as temporal properties over the event trace), and shrinking needs a clean, repeatable system per attempt. The EVC stays the place for examples (ATDD, SbE). Black-box PBT is possible but narrower: Schemathesis for generic API properties (no 5xx, schema conformance), or invariants from the formal spec checked over the Kafka event trace. -->
+
+<style>
+.pb-flag { position: absolute; top: 25px; right: 24px; z-index: 10; padding: 4px 14px; border-radius: 16px; background: #f7a81b; color: #31394d; font-size: 16px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.pb-lead { font-size: 21px !important; color: #31394d; margin: -6px 0 10px !important; }
+.pb-lead b { color: #9b6bd6; }
+.pb-ex { display: inline-block; margin: 0 0 16px !important; padding: 6px 14px; background: #fff; border-left: 6px solid #9b6bd6; box-shadow: 0 4px 14px rgba(49,57,77,.18); font-size: 19px; font-weight: 700; color: #31394d; }
+.pb-ex span { color: #6b7785; font-weight: 400; margin-right: .4em; }
+.pb { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.pb-col { padding: 8px 16px 6px; background: #fff; border-radius: 8px; border-top: 5px solid; box-shadow: 0 2px 8px rgba(49,57,77,.15); }
+.pb-col.in { border-top-color: #3fb27f; }
+.pb-col.out { border-top-color: #f7a81b; }
+.pb-col h3 { font-size: 19px !important; font-weight: 700; color: #31394d; margin: 0 0 4px !important; }
+.pb-col h3 em { font-style: normal; font-size: .75em; margin-left: .4em; padding: 0 .4em; border-radius: 4px; color: #fff; }
+.pb-col.in h3 em { background: #3fb27f; }
+.pb-col.out h3 em { background: #f7a81b; color: #31394d; }
+.pb-col ul { list-style: none; margin: 0; padding: 0; }
+.pb-col li { font-size: 16px !important; margin: .3em 0 !important; color: #31394d; padding-left: 1.1em; text-indent: -1.1em; }
+.pb-col li::before { content: "▸"; display: inline-block; width: 1.1em; text-indent: 0; }
+.pb-col.in li::before { color: #3fb27f; }
+.pb-col.out li::before { color: #f7a81b; }
+.pb-tools { position: absolute; left: 55px; right: 55px; bottom: 22px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.pb-lbl { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #6b7785; margin-right: 4px; }
+.pb-t { padding: 3px 10px; border-radius: 14px; background: #fff; border: 2px solid #3fb27f; font-size: 13px; color: #6b7785; }
+.pb-t b { color: #31394d; margin-right: .3em; }
+.pb-t.bb { border-color: #f7a81b; }
+</style>
+
+---
+layout: default
+title: 'Assurance Report: the only thing a human reviews'
+---
+
+<div class="ar-flow">
+  <div class="ar-s vc"><b>Verification Contract</b><span>natural language · guarantees · written by a human</span></div>
+  <div class="ar-arr">→</div>
+  <div class="ar-s evc"><b>Executable VC</b><span>Citrus YAML + properties</span></div>
+  <div class="ar-arr">→</div>
+  <div class="ar-s impl"><b>Implementation</b><span>the builder runs the EVC</span></div>
+  <div class="ar-arr">→</div>
+  <div class="ar-s rep"><b>Assurance Report</b><span>evidence per guarantee</span></div>
+</div>
+
+<div class="ar-mid">
+<div class="ar-doc">
+  <div class="ar-dh">
+    <ph-file-text-bold class="ar-ic" />
+    <div><b>Assurance Report</b><span>REQ-08 · REQ-09 · run #142 · 17 Dec 2026</span></div>
+    <div class="ar-sum"><i class="ok">2 pass</i><i class="ko">1 fail</i><i class="ne">1 no evidence</i></div>
+  </div>
+<table class="ar-t">
+  <thead><tr><th>Guarantee</th><th>Evidence</th><th>Status</th></tr></thead>
+  <tbody>
+    <tr><td><b>G08.1</b> C1 books U1, shows CONFIRMED</td><td>EVC run · screenshot · SQL</td><td class="ok">✔ pass</td></tr>
+    <tr><td><b>G08.2</b> a slot is never booked twice</td><td>property · 1000 runs</td><td class="ok">✔ pass</td></tr>
+    <tr><td><b>G08.3</b> confirmation email sent</td><td>Mailpit message</td><td class="ko">✘ fail</td></tr>
+    <tr class="gap"><td><b>G09.1</b> cancel up to 24h before</td><td>—</td><td class="ne">⚠ no evidence</td></tr>
+  </tbody>
+</table>
+  <div class="ar-sign">Reviewed by: <u></u> <span>☐ approved</span></div>
+</div>
+</div>
+
+<p class="ar-box">Humans review the <b>evidence</b>, not the code.</p>
+
+<!-- The builder runs the EVC against its implementation, but cannot change it: the contract belongs to the human. The report links every natural-language guarantee to its evidence. The human reviews what failed and what has no evidence, not thousands of lines of code. The key row is the last one: a guarantee with no evidence. This closes "who verifies the builder?" from slide 3. -->
+
+<style>
+.ar-flow { display: flex; align-items: stretch; gap: 8px; margin-top: -8px; }
+.ar-s { flex: 1; display: flex; flex-direction: column; padding: 8px 12px; background: #fff; border-radius: 8px; border-top: 5px solid #9aa5b1; box-shadow: 0 2px 8px rgba(49,57,77,.15); }
+.ar-s b { font-size: 17px; color: #31394d; }
+.ar-s span { font-size: 13px; color: #6b7785; line-height: 1.3; }
+.ar-s.vc { border-top-color: #3fb27f; }
+.ar-s.evc { border-top-color: #00abc5; }
+.ar-s.rep { border-top-color: #f7a81b; box-shadow: 0 6px 18px rgba(247,168,27,.35); }
+.ar-arr { align-self: center; font-size: 24px; font-weight: 700; color: #9aa5b1; }
+.ar-mid { position: absolute; left: 55px; right: 55px; top: 200px; bottom: 74px; display: flex; align-items: center; justify-content: center; filter: drop-shadow(0 8px 14px rgba(49,57,77,.25)); }
+.ar-doc { position: relative; width: 740px; padding: 8px 16px 6px; background: #fff; border: 1px solid #d5dbe2; border-radius: 4px; clip-path: polygon(0 0, calc(100% - 26px) 0, 100% 26px, 100% 100%, 0 100%); }
+.ar-doc::after { content: ""; position: absolute; top: 0; right: 0; width: 26px; height: 26px; background: linear-gradient(225deg, transparent 50%, #d5dbe2 50%); }
+.ar-dh { display: flex; align-items: center; gap: 8px; padding-bottom: 5px; border-bottom: 2px solid #f7a81b; }
+.ar-ic { width: 24px; height: 24px; color: #d98f0a; }
+.ar-dh b { display: block; font-size: 17px; color: #31394d; }
+.ar-dh span { font-size: 11px; color: #6b7785; }
+.ar-sum { margin-left: auto; margin-right: 18px; display: flex; gap: 6px; }
+.ar-sum i { font-style: normal; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 10px; color: #fff; }
+.ar-sum .ok { background: #3fb27f; } .ar-sum .ko { background: #d9534f; } .ar-sum .ne { background: #f7a81b; color: #31394d; }
+.ar-sign { margin-top: 4px; font-size: 11px; color: #6b7785; text-align: right; }
+.ar-sign u { display: inline-block; width: 140px; border-bottom: 1px solid #9aa5b1; margin: 0 14px 0 4px; }
+.ar-t { width: 100%; margin-top: 4px; border-collapse: collapse; font-size: 14px; }
+.ar-t th { text-align: left; padding: 2px 10px; color: #6b7785; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; }
+.ar-t td { padding: 4px 10px; border-top: 1px solid #e3e7ec; color: #31394d; }
+.ar-t td b { color: #00abc5; margin-right: .3em; }
+.ar-t .ok { color: #3fb27f; font-weight: 700; }
+.ar-t .ko { color: #d9534f; font-weight: 700; }
+.ar-t .ne { color: #d98f0a; font-weight: 700; }
+.ar-t tr.gap td { background: #fff6e3; }
+.ar-box { position: absolute; left: 55px; right: 55px; bottom: 18px; margin: 0 !important; padding: 10px 16px; background: #fff; border-left: 6px solid #f7a81b; box-shadow: 0 4px 14px rgba(49,57,77,.18); font-size: 24px; font-weight: 700; color: #31394d; text-align: center; }
+.ar-box b { color: #d98f0a; }
+</style>
+
+---
 layout: section
 title: 'The Fourth Pillar'
 ---
@@ -2012,74 +2150,6 @@ title: 'Self-contained Systems: characteristics'
 </style>
 
 ---
-layout: default
-title: 'Which UI is it for?'
----
-
-<div class="uv uv-bests">
-  <div class="uv-best"><span class="bf"><ph-users-three-bold />Best for</span><ul><li>customer-facing</li><li>highly interactive</li></ul></div>
-  <div class="uv-x" style="visibility:hidden">vs</div>
-  <div class="uv-best scs"><span class="bf"><ph-robot-bold />Best for</span><ul><li>agents</li><li>back-office / admin</li></ul></div>
-</div>
-
-<div class="uv">
-  <div class="uv-c spa">
-    <h3>SPA + API</h3>
-    <div class="uv-stack">
-      <div class="uv-l fe"><carbon-logo-react /><b>React SPA</b><small>TypeScript</small></div>
-      <div class="uv-j">↕</div>
-      <div class="uv-l api"><ph-brackets-curly-bold /><b>OpenAPI</b><small>the contract between two worlds</small></div>
-      <div class="uv-j">↕</div>
-      <div class="uv-l be"><ph-hard-drives-bold /><b>Backend</b><small>Java · Kotlin · ...</small></div>
-    </div>
-    <p class="uv-m">two languages · two repos · often two teams</p>
-  </div>
-  <div class="uv-x">vs</div>
-  <div class="uv-c scs">
-    <h3>Self-contained UI</h3>
-    <div class="uv-stack one">
-      <div class="uv-box">
-        <div class="uv-l fe"><ph-browser-bold /><b>Server-rendered UI</b><small>templates · htmx</small></div>
-        <div class="uv-l be"><ph-hard-drives-bold /><b>Backend</b><small>same language, same repo</small></div>
-      </div>
-    </div>
-    <p class="uv-m">one language · one repo · one vertical slice</p>
-  </div>
-</div>
-
-<!-- Not for every UI. Front end and back end split by OpenAPI: two repos, two teams, often two languages; the UI would need OpenAPI and the ZDL, merged: a layer of complexity we have not taken on. Right for customer-facing, highly dynamic products. A self-contained system per bounded context: UI rendered on the server, same stack as the back end, the ZDL alone describes all of it; an agent builds a vertical slice without jumping stacks. Right for back-office and admin screens, forms, lists, state transitions. -->
-
-<style>
-.uv { display: flex; align-items: stretch; gap: 14px; }
-.uv-c { flex: 1; display: flex; flex-direction: column; padding: 10px 16px 12px; background: #fff; border-top: 6px solid #f7a81b; border-radius: 6px; box-shadow: 0 4px 14px rgba(49,57,77,.18); }
-.uv-c.scs { border-top-color: #3fb27f; }
-.uv-c h3 { font-size: 22px !important; font-weight: 700; color: #31394d; margin: 0 0 8px !important; text-align: center; }
-.uv-stack { display: flex; flex-direction: column; align-items: stretch; gap: 2px; flex: 1; }
-.uv-stack.one { gap: 8px; }
-.uv-box { display: flex; flex-direction: column; gap: 6px; padding: 8px; border: 2px solid #3fb27f; border-radius: 10px; background: #e9f7f0; }
-.uv-l { display: grid; grid-template-columns: 32px 1fr; grid-template-rows: auto auto; column-gap: 8px; align-items: center; padding: 6px 10px; border-radius: 8px; background: #f4f6f8; }
-.uv-l svg { grid-row: 1 / 3; width: 30px; height: 30px; }
-.uv-l b { font-size: 17px; color: #31394d; line-height: 1.1; }
-.uv-l small { font-size: 12px; color: #6b7785; }
-.uv-box .uv-l { background: #fff; }
-.uv-l.fe svg { color: #149eca; } .uv-l.api svg { color: #6ba539; } .uv-l.be svg { color: #31394d; }
-.uv-c.scs .uv-l svg { color: #3fb27f; }
-.uv-j { text-align: center; font-size: 16px; color: #9aa5b1; line-height: 1; }
-.uv-m { margin: 8px 0 4px !important; text-align: center; font-size: 14px !important; color: #6b7785; }
-.uv-bests { margin: -14px 0 10px; }
-.uv-best { flex: 1; display: flex; flex-direction: row; align-items: center; justify-content: flex-start; gap: 14px; margin: 0 !important; padding: 8px 16px; border-radius: 14px; background: #fef4e1; border: 2px solid #f7a81b; color: #31394d; }
-.uv-best.scs { background: #e9f7f0; border-color: #3fb27f; }
-.uv-best .bf { display: flex; align-items: center; gap: 8px; font-size: 15px; color: #6b7785; text-transform: uppercase; letter-spacing: .05em; font-weight: 700; }
-.uv-best svg { width: 22px; height: 22px; flex: none; color: #d98f0a; }
-.uv-best.scs svg { color: #3fb27f; }
-.uv-best ul { list-style: none; margin: 0; padding: 0; }
-.uv-best li { font-size: 18px !important; font-weight: 700; margin: 0.1em 0 !important; }
-.uv-best li::before { content: "▸"; margin-right: 0.45em; color: #d98f0a; }
-.uv-best.scs li::before { color: #3fb27f; }
-.uv-x { align-self: center; font-size: 22px; font-weight: 700; color: #6b7785; }
-</style>
-
----
 layout: two-columns
 title: 'Fullstack DDD as Code'
 class: code-xs
@@ -2204,6 +2274,74 @@ title: 'Same model, a working UI'
 <style>
 .ui3 { display: flex; align-items: flex-start; justify-content: center; gap: 22px; margin: -18px -30px 0; }
 .ui3 img { max-height: 420px; max-width: 32%; object-fit: contain; border-radius: 8px; box-shadow: 0 6px 20px rgba(49,57,77,.22); }
+</style>
+
+---
+layout: default
+title: 'Self-contained Systems + Fullstack DDD'
+---
+
+<div class="uv uv-bests">
+  <div class="uv-best"><span class="bf"><ph-users-three-bold />Best for</span><ul><li>customer-facing</li><li>highly interactive</li></ul></div>
+  <div class="uv-x" style="visibility:hidden">vs</div>
+  <div class="uv-best scs"><span class="bf"><ph-robot-bold />Best for</span><ul><li>agents</li><li>back-office / admin</li></ul></div>
+</div>
+
+<div class="uv">
+  <div class="uv-c spa">
+    <h3>SPA + API</h3>
+    <div class="uv-stack">
+      <div class="uv-l fe"><carbon-logo-react /><b>React SPA</b><small>TypeScript</small></div>
+      <div class="uv-j">↕</div>
+      <div class="uv-l api"><ph-brackets-curly-bold /><b>OpenAPI</b><small>the contract between two worlds</small></div>
+      <div class="uv-j">↕</div>
+      <div class="uv-l be"><ph-hard-drives-bold /><b>Backend</b><small>Java · Kotlin · ...</small></div>
+    </div>
+    <p class="uv-m">two languages · two repos · often two teams</p>
+  </div>
+  <div class="uv-x">vs</div>
+  <div class="uv-c scs">
+    <h3>Server-rendered UI</h3>
+    <div class="uv-stack one">
+      <div class="uv-box">
+        <div class="uv-l fe"><ph-browser-bold /><b>Server-rendered UI</b><small>templates · htmx</small></div>
+        <div class="uv-l be"><ph-hard-drives-bold /><b>Backend</b><small>same language, same repo</small></div>
+      </div>
+    </div>
+    <p class="uv-m">one language · one repo · one vertical slice</p>
+  </div>
+</div>
+
+<!-- Both can live in a self-contained system; the difference is how much one model can describe. Not for every UI. Front end and back end split by OpenAPI: two repos, two teams, often two languages; the UI would need OpenAPI and the ZDL, merged: a layer of complexity we have not taken on. Right for customer-facing, highly dynamic products. A self-contained system per bounded context: UI rendered on the server, same stack as the back end, the ZDL alone describes all of it; an agent builds a vertical slice without jumping stacks. Right for back-office and admin screens, forms, lists, state transitions. -->
+
+<style>
+.uv { display: flex; align-items: stretch; gap: 14px; }
+.uv-c { flex: 1; display: flex; flex-direction: column; padding: 10px 16px 12px; background: #fff; border-top: 6px solid #f7a81b; border-radius: 6px; box-shadow: 0 4px 14px rgba(49,57,77,.18); }
+.uv-c.scs { border-top-color: #3fb27f; }
+.uv-c h3 { font-size: 22px !important; font-weight: 700; color: #31394d; margin: 0 0 8px !important; text-align: center; }
+.uv-stack { display: flex; flex-direction: column; align-items: stretch; gap: 2px; flex: 1; }
+.uv-stack.one { gap: 8px; }
+.uv-box { display: flex; flex-direction: column; gap: 6px; padding: 8px; border: 2px solid #3fb27f; border-radius: 10px; background: #e9f7f0; }
+.uv-l { display: grid; grid-template-columns: 32px 1fr; grid-template-rows: auto auto; column-gap: 8px; align-items: center; padding: 6px 10px; border-radius: 8px; background: #f4f6f8; }
+.uv-l svg { grid-row: 1 / 3; width: 30px; height: 30px; }
+.uv-l b { font-size: 17px; color: #31394d; line-height: 1.1; }
+.uv-l small { font-size: 12px; color: #6b7785; }
+.uv-box .uv-l { background: #fff; }
+.uv-l.fe svg { color: #149eca; } .uv-l.api svg { color: #6ba539; } .uv-l.be svg { color: #31394d; }
+.uv-c.scs .uv-l svg { color: #3fb27f; }
+.uv-j { text-align: center; font-size: 16px; color: #9aa5b1; line-height: 1; }
+.uv-m { margin: 8px 0 4px !important; text-align: center; font-size: 14px !important; color: #6b7785; }
+.uv-bests { margin: -14px 0 10px; }
+.uv-best { flex: 1; display: flex; flex-direction: row; align-items: center; justify-content: flex-start; gap: 14px; margin: 0 !important; padding: 8px 16px; border-radius: 14px; background: #fef4e1; border: 2px solid #f7a81b; color: #31394d; }
+.uv-best.scs { background: #e9f7f0; border-color: #3fb27f; }
+.uv-best .bf { display: flex; align-items: center; gap: 8px; font-size: 15px; color: #6b7785; text-transform: uppercase; letter-spacing: .05em; font-weight: 700; }
+.uv-best svg { width: 22px; height: 22px; flex: none; color: #d98f0a; }
+.uv-best.scs svg { color: #3fb27f; }
+.uv-best ul { list-style: none; margin: 0; padding: 0; }
+.uv-best li { font-size: 18px !important; font-weight: 700; margin: 0.1em 0 !important; }
+.uv-best li::before { content: "▸"; margin-right: 0.45em; color: #d98f0a; }
+.uv-best.scs li::before { color: #3fb27f; }
+.uv-x { align-self: center; font-size: 22px; font-weight: 700; color: #6b7785; }
 </style>
 
 ---
