@@ -270,3 +270,12 @@
   font-size: 20px;
   font-weight: 700;
 }
+
+/* ZFL / ZDL code blocks: ZenWave palette on black (token colours in setup/shiki.ts) */
+.slidev-code.zfl-code,
+.slidev-code-wrapper .zfl-code { background: #111214 !important; border-radius: 8px; }
+
+/* YAML code blocks: black background, vitesse-dark token colours */
+.slidev-code.dark-code { background: #111214 !important; border-radius: 8px; }
+html:not(.dark) .shiki.dark-code,
+html:not(.dark) .shiki.dark-code span { color: var(--shiki-dark); }

@@ -3,11 +3,22 @@
   "scopeName": "source.zfl",
   "aliases": ["zdl"],
   "patterns": [
-    { "name": "comment.line.double-slash.zfl", "match": "//.*$" },
     { "name": "comment.block.zfl", "begin": "/\\*", "end": "\\*/" },
+    { "name": "comment.line.double-slash.zfl", "match": "//.*$" },
     { "name": "string.quoted.double.zfl", "match": "\"[^\"]*\"" },
     { "name": "storage.type.annotation.zfl", "match": "@[A-Za-z_]\\w*" },
-    { "name": "keyword.control.zfl", "match": "(?<![.])\\b(when|do|start|end|emits|call|on|response|service|for|systems|flow|config|commands|entity|aggregate|enum|input|output|event|apis|plugins|withEvents|required|unique|relationship|to|layout|basePackage)\\b" },
-    { "name": "entity.name.type.zfl", "match": "\\b[A-Z][A-Za-z0-9]*\\b" }
+    {
+      "match": "\\b(entity|aggregate|enum|input|output|event|service|flow|system|systems)\\s+([A-Z]\\w*)",
+      "captures": { "1": { "name": "keyword.control.zfl" }, "2": { "name": "entity.name.class.zfl" } }
+    },
+    { "name": "variable.parameter.zfl", "match": "\\b[A-Za-z_]\\w*(?=\\s*:)" },
+    { "name": "keyword.control.zfl", "match": "(?<![.])\\b(when|do|start|end|emits|call|on|response|service|for|systems|flow|config|commands|entity|aggregate|enum|input|output|event|apis|plugins|withEvents|relationship|to|layout|basePackage|if|else|not|and|or)\\b" },
+    { "name": "keyword.other.validation.zfl", "match": "\\b(required|unique|maxlength|minlength|min|max|pattern|email)\\b" },
+    { "name": "support.type.builtin.zfl", "match": "\\b(String|Long|Integer|Int|Instant|Boolean|BigDecimal|Double|Float|LocalDate|LocalDateTime|ZonedDateTime|UUID|Date|byte|Blob|TextBlob|Json)\\b" },
+    { "name": "constant.other.enum.zfl", "match": "\\b[A-Z][A-Z0-9_]+\\b" },
+    { "name": "constant.numeric.zfl", "match": "\\b\\d+(\\.\\d+)?\\b" },
+    { "name": "entity.name.function.zfl", "match": "(?<=\\bdo\\s)[a-z]\\w*|^\\s*[a-z]\\w*(?=\\s*\\()" },
+    { "name": "entity.name.type.zfl", "match": "\\b[A-Z][A-Za-z0-9]*\\b" },
+    { "name": "variable.other.field.zfl", "match": "\\b[a-z_]\\w*\\b" }
   ]
 }

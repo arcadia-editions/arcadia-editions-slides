@@ -5,6 +5,7 @@
 }
 
 /* per-slide sizes: add `class: code-sm` / `class: code-lg` to the slide frontmatter */
+.code-md { --slidev-code-font-size: 22px; }
 .code-sm { --slidev-code-font-size: 20px; }
 .code-lg { --slidev-code-font-size: 30px; }
 
