@@ -279,3 +279,9 @@
 .slidev-code.dark-code { background: #111214 !important; border-radius: 8px; }
 html:not(.dark) .shiki.dark-code,
 html:not(.dark) .shiki.dark-code span { color: var(--shiki-dark); }
+
+/* Embedded decks: show the controls when the mouse is anywhere on the slide, always on touch screens */
+.embedded:hover #slide-container > :has(> nav) { opacity: 1; }
+@media (hover: none) {
+  .embedded #slide-container > :has(> nav) { opacity: 1; }
+}
